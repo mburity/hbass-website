@@ -41,6 +41,11 @@
             <h1 class="en"><span class="hl hl-azul"><em>Brazilians</em></span> at Harvard</h1>
             <p class="lead pt">A comunidade brasileira de Harvard, em todas as escolas, membros da HBASS ou não: estudantes, pesquisadores e profissionais. O que cada um faz, o que estuda e onde encontrar.</p>
             <p class="lead en">The Brazilian community at Harvard, across every school, HBASS members or not: students, researchers and professionals. What each one does, what they study and where to find them.</p>
+            <div class="hero-cta">
+              <p class="pt"><strong>É aluno ou ex-aluno de Harvard?</strong> Entre para a rede de brasileiros em Harvard.</p>
+              <p class="en"><strong>A Harvard student or alum?</strong> Join the network of Brazilians at Harvard.</p>
+              <a class="btn btn-serio" href="#entrar"><span class="pt">Entrar para a rede →</span><span class="en">Join the network →</span></a>
+            </div>
           </div>
           <div class="media"><img src="assets/img/stock/comunidade.jpg" alt="" /></div>
         </div>
@@ -48,209 +53,444 @@
 
       <section class="section">
         <div class="container">
-          <!-- EDIT: one <li class="profile"> per person: any Brazilian at Harvard, not only HBASS members. Replace the lorem ipsum. LinkedIn links point to the HBASS page for now;
+          <!-- EDIT: one <li class="profile" data-role="…" data-school="college" data-role="undergrad"> per person (slugs: see the filter chips below): any Brazilian at Harvard, not only HBASS members. Replace the lorem ipsum. LinkedIn links point to the HBASS page for now;
                swap in each person's profile (https://www.linkedin.com/in/username). Keep the id: the home page links to it. -->
-          <ul class="profiles">
+          <div class="tabs" role="tablist" aria-label="Comunidade">
+            <button class="tab" type="button" role="tab" id="tab-atuais" aria-controls="atuais" aria-selected="true"><span class="pt">Atualmente</span><span class="en">Current</span> <span class="tab-count">17</span></button>
+            <button class="tab" type="button" role="tab" id="tab-alumni" aria-controls="alumni" aria-selected="false" tabindex="-1">Alumni <span class="tab-count">8</span></button>
+          </div>
+
+
+          <!-- Filters. EDIT: a new school or role needs a chip here (data-filter) and the same slug in data-school / data-role on each profile. -->
+          <div class="filters">
+            <div class="filter-row" role="group" aria-labelledby="filtro-escola">
+              <span class="filters-label" id="filtro-escola"><span class="pt">Escola</span><span class="en">School</span></span>
+              <button class="chip" type="button" data-group="school" data-filter="" aria-pressed="true"><span class="pt">Todas</span><span class="en">All</span></button>
+              <button class="chip" type="button" data-group="school" data-filter="college" aria-pressed="false" title="Harvard College">College</button>
+              <button class="chip" type="button" data-group="school" data-filter="hks" aria-pressed="false" title="Harvard Kennedy School">HKS</button>
+              <button class="chip" type="button" data-group="school" data-filter="hbs" aria-pressed="false" title="Harvard Business School">HBS</button>
+              <button class="chip" type="button" data-group="school" data-filter="gsd" aria-pressed="false" title="Harvard Graduate School of Design">GSD</button>
+              <button class="chip" type="button" data-group="school" data-filter="hls" aria-pressed="false" title="Harvard Law School">HLS</button>
+              <button class="chip" type="button" data-group="school" data-filter="hms" aria-pressed="false" title="Harvard Medical School">HMS</button>
+              <button class="chip" type="button" data-group="school" data-filter="hsph" aria-pressed="false" title="Harvard T.H. Chan School of Public Health">Chan (HSPH)</button>
+              <button class="chip" type="button" data-group="school" data-filter="hgse" aria-pressed="false" title="Harvard Graduate School of Education">HGSE</button>
+              <button class="chip" type="button" data-group="school" data-filter="gsas" aria-pressed="false" title="Harvard Griffin GSAS">GSAS</button>
+            </div>
+            <div class="filter-row" role="group" aria-labelledby="filtro-vinculo">
+              <span class="filters-label" id="filtro-vinculo"><span class="pt">Vínculo</span><span class="en">Role</span></span>
+              <button class="chip" type="button" data-group="role" data-filter="" aria-pressed="true"><span class="pt">Todas</span><span class="en">All</span></button>
+              <button class="chip" type="button" data-group="role" data-filter="undergrad" aria-pressed="false"><span class="pt">Graduação</span><span class="en">Undergrad</span></button>
+              <button class="chip" type="button" data-group="role" data-filter="graduate" aria-pressed="false"><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></button>
+              <button class="chip" type="button" data-group="role" data-filter="researcher" aria-pressed="false"><span class="pt">Pesquisador(a)</span><span class="en">Researcher</span></button>
+              <button class="chip" type="button" data-group="role" data-filter="professor" aria-pressed="false"><span class="pt">Professor(a)</span><span class="en">Professor</span></button>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="atuais" aria-labelledby="tab-atuais">
+            <p class="tab-intro pt">Quem está em Harvard agora.</p>
+            <p class="tab-intro en">Who is at Harvard right now.</p>
+          <ul class="profiles" id="atuais-lista">
             <li class="profile" id="mariana-ferreira">
               <div class="media"><img src="assets/img/time/mariana-ferreira-presidencia.jpg" alt="Mariana Ferreira" loading="lazy" /></div>
               <h3><span class="name">Mariana Ferreira</span></h3>
               <dl class="profile-facts">
                 <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Co-presidente da HBASS</span><span class="en">HBASS co-president</span></dd></div>
                 <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Master in Design Studies · Harvard Graduate School of Design</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Graduação</span><span class="en">Undergrad</span></dd></div>
               </dl>
               <p class="pt">Mariana é co-presidente da HBASS na gestão 26–27, ao lado de Felipe Conceição. Estuda no Master in Design Studies da Harvard Graduate School of Design.</p>
               <p class="en">Mariana is HBASS co-president for the 2026–27 term, alongside Felipe Conceição. She is in the Master in Design Studies program at the Harvard Graduate School of Design.</p>
               <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
             </li>
-            <li class="profile" id="felipe-conceicao">
+            <li class="profile" id="felipe-conceicao" data-school="hks" data-role="graduate">
               <div class="media"><img src="assets/img/time/felipe-conceicao-presidencia.jpg" alt="Felipe Conceição" loading="lazy" /></div>
               <h3><span class="name">Felipe Conceição</span></h3>
               <dl class="profile-facts">
                 <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
                 <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Master in Public Administration · Harvard Kennedy School</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
             </li>
-            <li class="profile" id="gabriel-caser">
+            <li class="profile" id="gabriel-caser" data-school="hks" data-role="graduate">
               <div class="media no-photo" role="img" aria-label="Gabriel Caser"></div>
               <h3><span class="name">Gabriel Caser</span></h3>
               <dl class="profile-facts">
                 <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
                 <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Kennedy School</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
             </li>
-            <li class="profile" id="vinicius-pacifico">
+            <li class="profile" id="vinicius-pacifico" data-school="hks" data-role="graduate">
               <div class="media no-photo" role="img" aria-label="Vinícius Pacífico"></div>
               <h3><span class="name">Vinícius Pacífico</span></h3>
               <dl class="profile-facts">
                 <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
                 <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Kennedy School</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
             </li>
-            <li class="profile" id="rodrigo-gameiro">
+            <li class="profile" id="rodrigo-gameiro" data-school="hms" data-role="graduate">
               <div class="media no-photo" role="img" aria-label="Rodrigo Gameiro"></div>
               <h3><span class="name">Rodrigo Gameiro</span></h3>
               <dl class="profile-facts">
                 <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
                 <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Medical School</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
             </li>
-            <li class="profile" id="fernanda-mariano">
+            <li class="profile" id="fernanda-mariano" data-school="hbs" data-role="graduate">
               <div class="media no-photo" role="img" aria-label="Fernanda Mariano"></div>
               <h3><span class="name">Fernanda Mariano</span></h3>
               <dl class="profile-facts">
                 <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
                 <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Business School</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
             </li>
-            <li class="profile" id="gopala-miron">
+            <li class="profile" id="gopala-miron" data-school="hks" data-role="graduate">
               <div class="media no-photo" role="img" aria-label="Gopala Miron"></div>
               <h3><span class="name">Gopala Miron</span></h3>
               <dl class="profile-facts">
                 <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
                 <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Kennedy School</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
             </li>
-            <li class="profile" id="mariana-chaves">
+            <li class="profile" id="mariana-chaves" data-school="college" data-role="undergrad">
               <div class="media no-photo" role="img" aria-label="Mariana Chaves"></div>
               <h3><span class="name">Mariana Chaves</span></h3>
               <dl class="profile-facts">
                 <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
                 <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard College</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Graduação</span><span class="en">Undergrad</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
             </li>
-            <li class="profile" id="matheus-burity">
+            <li class="profile" id="matheus-burity" data-school="gsd" data-role="graduate">
               <div class="media no-photo" role="img" aria-label="Matheus Burity"></div>
               <h3><span class="name">Matheus Burity</span></h3>
               <dl class="profile-facts">
                 <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
                 <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Graduate School of Design</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
             </li>
-            <li class="profile" id="michelle-baruhm">
+            <li class="profile" id="michelle-baruhm" data-school="hls" data-role="graduate">
               <div class="media no-photo" role="img" aria-label="Michelle Baruhm"></div>
               <h3><span class="name">Michelle Baruhm</span></h3>
               <dl class="profile-facts">
                 <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
                 <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Law School</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
             </li>
-            <li class="profile" id="joao-lucas-oliveira">
+            <li class="profile" id="joao-lucas-oliveira" data-school="college" data-role="undergrad">
               <div class="media no-photo" role="img" aria-label="João Lucas Oliveira"></div>
               <h3><span class="name">João Lucas Oliveira</span></h3>
               <dl class="profile-facts">
                 <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
                 <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard College</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Graduação</span><span class="en">Undergrad</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
             </li>
-            <li class="profile" id="bianca-lopes">
+            <li class="profile" id="bianca-lopes" data-school="hsph" data-role="graduate">
               <div class="media no-photo" role="img" aria-label="Bianca Lopes"></div>
               <h3><span class="name">Bianca Lopes</span></h3>
               <dl class="profile-facts">
                 <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
                 <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard T.H. Chan School of Public Health</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
             </li>
-            <li class="profile" id="clara-marques">
+            <li class="profile" id="clara-marques" data-school="hks" data-role="graduate">
               <div class="media no-photo" role="img" aria-label="Clara Marques"></div>
               <h3><span class="name">Clara Marques</span></h3>
               <dl class="profile-facts">
                 <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
                 <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Kennedy School</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
             </li>
-            <li class="profile" id="lucas-moreno">
+            <li class="profile" id="lucas-moreno" data-school="college" data-role="undergrad">
               <div class="media no-photo" role="img" aria-label="Lucas Moreno"></div>
               <h3><span class="name">Lucas Moreno</span></h3>
               <dl class="profile-facts">
                 <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
                 <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard College</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Graduação</span><span class="en">Undergrad</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
             </li>
-            <li class="profile" id="luiza-louback">
+            <li class="profile" id="luiza-louback" data-school="gsas" data-role="graduate">
               <div class="media no-photo" role="img" aria-label="Luiza Louback"></div>
               <h3><span class="name">Luiza Louback</span></h3>
               <dl class="profile-facts">
                 <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
                 <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Griffin GSAS</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
             </li>
-            <li class="profile" id="ana-beatriz-lima">
+            <li class="profile" id="ana-beatriz-lima" data-school="gsd" data-role="graduate">
               <div class="media no-photo" role="img" aria-label="Ana Beatriz Lima"></div>
               <h3><span class="name">Ana Beatriz Lima</span></h3>
               <dl class="profile-facts">
                 <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
                 <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Graduate School of Design</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
             </li>
-            <li class="profile" id="lucas-ono">
+            <li class="profile" id="lucas-ono" data-school="hms" data-role="graduate">
               <div class="media no-photo" role="img" aria-label="Lucas Ono"></div>
               <h3><span class="name">Lucas Ono</span></h3>
               <dl class="profile-facts">
                 <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
                 <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Medical School</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
             </li>
           </ul>
+            <p class="filter-empty" hidden><span class="pt">Ninguém com esses filtros nesta lista ainda.</span><span class="en">No one matches these filters on this list yet.</span></p>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="alumni" aria-labelledby="tab-alumni" hidden>
+            <p class="tab-intro pt">Quem já passou por aqui.</p>
+            <p class="tab-intro en">Those who have been here before.</p>
+            <!-- EDIT: alumni. Placeholders for now: replace name, what they do, program, school and year (20XX). -->
+            <ul class="profiles">
+            <li class="profile" data-school="hks" data-role="graduate">
+              <div class="media no-photo" role="img" aria-label="Nome Sobrenome"></div>
+              <h3><span class="name">Nome Sobrenome</span></h3>
+              <dl class="profile-facts">
+                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Estudou</span><span class="en">Studied</span></dt><dd>Master in Public Administration · Harvard Kennedy School · 20XX</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+              </dl>
+              <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
+            </li>
+            <li class="profile" data-school="hbs" data-role="graduate">
+              <div class="media no-photo" role="img" aria-label="Nome Sobrenome"></div>
+              <h3><span class="name">Nome Sobrenome</span></h3>
+              <dl class="profile-facts">
+                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Estudou</span><span class="en">Studied</span></dt><dd>MBA · Harvard Business School · 20XX</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+              </dl>
+              <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
+            </li>
+            <li class="profile" data-school="hls" data-role="graduate">
+              <div class="media no-photo" role="img" aria-label="Nome Sobrenome"></div>
+              <h3><span class="name">Nome Sobrenome</span></h3>
+              <dl class="profile-facts">
+                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Estudou</span><span class="en">Studied</span></dt><dd>LL.M. · Harvard Law School · 20XX</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+              </dl>
+              <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
+            </li>
+            <li class="profile" data-school="gsd" data-role="graduate">
+              <div class="media no-photo" role="img" aria-label="Nome Sobrenome"></div>
+              <h3><span class="name">Nome Sobrenome</span></h3>
+              <dl class="profile-facts">
+                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Estudou</span><span class="en">Studied</span></dt><dd>Master in Urban Planning · Harvard Graduate School of Design · 20XX</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+              </dl>
+              <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
+            </li>
+            <li class="profile" data-school="hgse" data-role="graduate">
+              <div class="media no-photo" role="img" aria-label="Nome Sobrenome"></div>
+              <h3><span class="name">Nome Sobrenome</span></h3>
+              <dl class="profile-facts">
+                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Estudou</span><span class="en">Studied</span></dt><dd>Master of Education · Harvard Graduate School of Education · 20XX</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+              </dl>
+              <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
+            </li>
+            <li class="profile" data-school="hsph" data-role="graduate">
+              <div class="media no-photo" role="img" aria-label="Nome Sobrenome"></div>
+              <h3><span class="name">Nome Sobrenome</span></h3>
+              <dl class="profile-facts">
+                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Estudou</span><span class="en">Studied</span></dt><dd>Master of Public Health · Harvard T.H. Chan School of Public Health · 20XX</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+              </dl>
+              <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
+            </li>
+            <li class="profile" data-school="college" data-role="undergrad">
+              <div class="media no-photo" role="img" aria-label="Nome Sobrenome"></div>
+              <h3><span class="name">Nome Sobrenome</span></h3>
+              <dl class="profile-facts">
+                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Estudou</span><span class="en">Studied</span></dt><dd>A.B. · Harvard College · 20XX</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Graduação</span><span class="en">Undergrad</span></dd></div>
+              </dl>
+              <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
+            </li>
+            <li class="profile" data-school="gsas" data-role="graduate">
+              <div class="media no-photo" role="img" aria-label="Nome Sobrenome"></div>
+              <h3><span class="name">Nome Sobrenome</span></h3>
+              <dl class="profile-facts">
+                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Estudou</span><span class="en">Studied</span></dt><dd>PhD · Harvard Griffin GSAS · 20XX</dd></div>
+                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+              </dl>
+              <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <a class="link" href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn →</a>
+            </li>
+            </ul>
+            <p class="filter-empty" hidden><span class="pt">Ninguém com esses filtros nesta lista ainda.</span><span class="en">No one matches these filters on this list yet.</span></p>
+          </div>
         </div>
       </section>
 
-      <section class="section-sm on-azul">
-        <div class="container section-head" style="margin-bottom: 0">
+      <!-- Sign-up: opens the visitor's email app with the answers (no backend). EDIT data-email to change the inbox. -->
+      <section class="section on-azul" id="entrar">
+        <div class="container split" style="align-items: start">
           <div>
-            <h2 class="pt">Brasileiro em Harvard?</h2>
-            <h2 class="en">Brazilian at Harvard?</h2>
-            <p class="pt" style="margin-top: 12px">Mande seu nome, escola, o que faz e seu LinkedIn para aparecer aqui.</p>
-            <p class="en" style="margin-top: 12px">Send your name, school, what you do and your LinkedIn to be listed here.</p>
+            <span class="label"><span class="pt">Rede de brasileiros em Harvard</span><span class="en">Network of Brazilians at Harvard</span></span>
+            <h2 class="pt">Entre para a <span class="hl hl-verde">rede</span></h2>
+            <h2 class="en">Join the <span class="hl hl-verde">network</span></h2>
+            <p class="pt">Estuda, pesquisa ou já passou por Harvard? Preencha o formulário e a gente coloca seu perfil nesta página.</p>
+            <p class="en">Studying or researching at Harvard, or an alum? Fill in the form and we'll add your profile to this page.</p>
+            <p class="pt">Ao enviar, seu app de email abre com tudo preenchido. Se quiser, anexe uma foto antes de mandar.</p>
+            <p class="en">When you send it, your email app opens with everything filled in. Attach a photo if you like, then send.</p>
           </div>
-          <a class="btn btn-serio" href="mailto:harvard.hbass@gmail.com?subject=Perfil%20na%20comunidade%20%7C%20Community%20profile"><span class="pt">Enviar meu perfil →</span><span class="en">Send my profile →</span></a>
+          <form class="form" id="form-rede" data-email="harvard.hbass@gmail.com">
+            <div class="form-row">
+              <div class="field">
+                <label for="r-nome"><span class="pt">Nome</span><span class="en">Name</span></label>
+                <input id="r-nome" name="nome" type="text" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="r-email">Email</label>
+                <input id="r-email" name="email" type="email" autocomplete="email" required />
+              </div>
+            </div>
+            <fieldset class="field">
+              <legend><span class="pt">Você está</span><span class="en">You are</span></legend>
+              <div class="checks">
+                <label><input type="radio" name="situacao" value="Atualmente em Harvard" checked /> <span class="pt">Atualmente em Harvard</span><span class="en">Currently at Harvard</span></label>
+                <label><input type="radio" name="situacao" value="Alumni" /> Alumni</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="r-vinculo"><span class="pt">Vínculo com Harvard</span><span class="en">Role at Harvard</span></label>
+              <select id="r-vinculo" name="vinculo" required>
+                <option value="">—</option>
+                <option value="Undergrad" data-pt="Graduação" data-en="Undergrad">Graduação</option>
+                <option value="Graduate student" data-pt="Pós-graduação" data-en="Graduate student">Pós-graduação</option>
+                <option value="Researcher" data-pt="Pesquisador(a)" data-en="Researcher">Pesquisador(a)</option>
+                <option value="Professor" data-pt="Professor(a)" data-en="Professor">Professor(a)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="r-escola"><span class="pt">Escola</span><span class="en">School</span></label>
+                <select id="r-escola" name="escola" required>
+                  <option value="">—</option>
+                  <option>Harvard College</option>
+                  <option>Harvard Kennedy School</option>
+                  <option>Harvard Business School</option>
+                  <option>Harvard Graduate School of Design</option>
+                  <option>Harvard Law School</option>
+                  <option>Harvard Medical School</option>
+                  <option>Harvard T.H. Chan School of Public Health</option>
+                  <option>Harvard Graduate School of Education</option>
+                  <option>Harvard Griffin GSAS</option>
+                  <option>Harvard SEAS</option>
+                  <option>Harvard Divinity School</option>
+                  <option>Harvard School of Dental Medicine</option>
+                  <option>Harvard Extension School</option>
+                  <option>Fellows / Advanced Leadership Initiative</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="r-programa"><span class="pt">Programa e ano</span><span class="en">Program and year</span></label>
+                <input id="r-programa" name="programa" type="text" required data-pt-placeholder="ex.: MPA, 2027" data-en-placeholder="e.g. MPA, 2027" placeholder="ex.: MPA, 2027" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="r-faz"><span class="pt">O que você faz</span><span class="en">What you do</span></label>
+                <input id="r-faz" name="faz" type="text" required data-pt-placeholder="ex.: pesquisadora em saúde pública" data-en-placeholder="e.g. public health researcher" placeholder="ex.: pesquisadora em saúde pública" />
+              </div>
+              <div class="field">
+                <label for="r-linkedin">LinkedIn</label>
+                <input id="r-linkedin" name="linkedin" type="url" placeholder="https://www.linkedin.com/in/…" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="r-bio"><span class="pt">Uma frase sobre você</span><span class="en">One line about you</span></label>
+              <textarea id="r-bio" name="bio" maxlength="300"></textarea>
+            </div>
+            <div class="checks">
+              <label><input type="checkbox" name="autorizo" required /> <span class="pt">Autorizo a HBASS a publicar essas informações no site.</span><span class="en">I allow HBASS to publish this information on the website.</span></label>
+            </div>
+            <div><button class="btn btn-serio" type="submit"><span class="pt">Enviar →</span><span class="en">Send →</span></button></div>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </section>
     </main>

@@ -68,6 +68,8 @@ Edit both. Spots that change each term are marked with `<!-- EDIT -->` (team, me
 - [ ] Partner logos: Brazil Caucus and LAPA are cropped from invitations (low-res; the Caucus keeps its white background). Ask partners for official files. Confirm the DRCLAS and Territorio (MIT) partnerships and their descriptions.
 - [ ] Confirm that Fundação Lemann is a partner, and check the description written for it (Sobre → Parcerias).
 - [ ] Comunidade: only Mariana's profile has real text. Replace the lorem ipsum. LinkedIn links point to the HBASS page for now; swap in each person's profile.
+- [ ] Comunidade: the Alumni tab has 8 placeholder profiles ("Nome Sobrenome", 20XX). The "Entre para a rede" form (#entrar) opens an email to harvard.hbass@gmail.com with the profile; add each new person by copying a profile.
+- [ ] Comunidade filters: each profile has `data-school` (college, hks, hbs, gsd, hls, hms, hsph, hgse, gsas) and `data-role` (undergrad, graduate, researcher, professor). Roles were guessed (Harvard College = undergrad, everyone else = graduate student): confirm them. Nobody is tagged researcher or professor yet, so those filters show "Ninguém com esses filtros".
 - [ ] Home: replace the **X** in "X alunos impactados" with the real number.
 - [ ] Replace the Unsplash stock photos with HBASS event photos as they become available.
 - [ ] Sign-up form: there is no backend, so it opens the visitor's email app. To use a Microsoft/Google Form, replace the form with a link or button to it.

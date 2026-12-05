@@ -24,6 +24,10 @@
       });
     });
 
+    document.querySelectorAll(`option[data-${lang}]`).forEach((o) => {
+      o.textContent = o.getAttribute(`data-${lang}`);
+    });
+
     document.querySelectorAll(".lang-toggle").forEach((btn) => {
       btn.textContent = lang === "pt" ? "EN" : "PT";
       btn.setAttribute("aria-label", lang === "pt" ? "Switch to English" : "Mudar para português");
@@ -115,10 +119,102 @@
     update();
   });
 
+  // ---- Tabs (Comunidade: Atualmente / Alumni) ----
+  document.querySelectorAll("[role=tablist]").forEach((list) => {
+    const tabs = [...list.querySelectorAll("[role=tab]")];
+    const select = (tab, focus) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => {
+        select(t);
+        history.replaceState(null, "", "#" + t.getAttribute("aria-controls"));
+      });
+      t.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (d) select(tabs[(i + d + tabs.length) % tabs.length], true);
+      });
+    });
+    // open the right tab from the address (#alumni, or a profile inside a tab)
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    const panel = target && target.closest("[role=tabpanel]");
+    if (panel) select(tabs.find((t) => t.getAttribute("aria-controls") === panel.id));
+  });
+
+  // ---- Filters (Comunidade: school + role, applied to both tabs) ----
+  const filters = document.querySelector(".filters");
+  if (filters) {
+    const active = { school: "", role: "" };
+    const apply = () => {
+      document.querySelectorAll("[role=tabpanel]").forEach((panel) => {
+        let shown = 0;
+        panel.querySelectorAll(".profile").forEach((p) => {
+          const ok =
+            (!active.school || p.dataset.school === active.school) && (!active.role || p.dataset.role === active.role);
+          p.hidden = !ok;
+          if (ok) shown++;
+        });
+        const empty = panel.querySelector(".filter-empty");
+        if (empty) empty.hidden = shown > 0;
+        const count = document.querySelector(`[aria-controls="${panel.id}"] .tab-count`);
+        if (count) count.textContent = shown;
+      });
+    };
+    filters.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const group = chip.dataset.group;
+        active[group] = chip.dataset.filter;
+        filters.querySelectorAll(`.chip[data-group="${group}"]`).forEach((c) => {
+          c.setAttribute("aria-pressed", String(c === chip));
+        });
+        apply();
+      });
+    });
+  }
+
   // ---- Footer year ----
   document.querySelectorAll("[data-year]").forEach((el) => {
     el.textContent = new Date().getFullYear();
   });
+
+  // ---- Network sign-up (comunidade.html) ----
+  // No backend yet: opens the visitor's email app with the profile filled in.
+  const rede = document.querySelector("#form-rede");
+  if (rede) {
+    rede.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!rede.reportValidity()) return;
+      const d = new FormData(rede);
+      const pt = root.dataset.lang === "pt";
+      const subject = (pt ? "Rede de brasileiros em Harvard: " : "Network of Brazilians at Harvard: ") + d.get("nome");
+      const body = [
+        `${pt ? "Nome" : "Name"}: ${d.get("nome")}`,
+        `Email: ${d.get("email")}`,
+        `${pt ? "Situação" : "Status"}: ${d.get("situacao")}`,
+        `${pt ? "Vínculo" : "Role"}: ${d.get("vinculo")}`,
+        `${pt ? "Escola" : "School"}: ${d.get("escola")}`,
+        `${pt ? "Programa e ano" : "Program and year"}: ${d.get("programa")}`,
+        `${pt ? "O que faz" : "What I do"}: ${d.get("faz")}`,
+        `LinkedIn: ${d.get("linkedin") || "-"}`,
+        `${pt ? "Sobre mim" : "About me"}: ${d.get("bio") || "-"}`,
+        "",
+        pt ? "Autorizo a HBASS a publicar essas informações no site." : "I allow HBASS to publish this information on the website.",
+      ].join("\n");
+      window.location.href = `mailto:${rede.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const status = rede.querySelector(".form-status");
+      if (status) {
+        status.textContent = pt
+          ? "Obrigado! Seu app de email vai abrir com tudo preenchido. Anexe uma foto, se quiser, e envie."
+          : "Thank you! Your email app will open with everything filled in. Attach a photo if you like, and send.";
+      }
+    });
+  }
 
   // ---- Sign-up form (participe.html) ----
   // No backend yet: opens the visitor's email app with the answers filled in.

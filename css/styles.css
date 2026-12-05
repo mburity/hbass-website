@@ -1620,3 +1620,105 @@ fieldset.field {
   opacity: 0.3;
   cursor: default;
 }
+
+/* Comunidade: Atualmente / Alumni tabs */
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 40px;
+  border-bottom: var(--line);
+}
+.tab {
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  padding: 14px 22px;
+  margin-bottom: -2px;
+  border: var(--line);
+  border-left-width: 0;
+  background: var(--branco);
+  color: var(--serio);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.tab:first-child {
+  border-left-width: 2px;
+}
+.tab:hover {
+  background: var(--azul);
+}
+.tab[aria-selected="true"] {
+  background: var(--verde);
+}
+.tab-count {
+  font-size: 0.75rem;
+  padding: 2px 7px;
+  background: var(--serio);
+  color: var(--verde);
+}
+.tab-intro {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  margin: 0 0 32px;
+}
+
+/* Comunidade opener: "É aluno? Entre para a rede" */
+.hero-cta {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: var(--line);
+  max-width: 48ch;
+}
+.hero-cta p {
+  margin: 0 0 16px;
+}
+
+/* Comunidade: filter chips (school + role) */
+.filters {
+  display: grid;
+  gap: 12px;
+  margin: -16px 0 40px;
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.filters-label {
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  min-width: 7ch;
+}
+.chip {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border: 2px solid var(--serio);
+  background: var(--branco);
+  color: var(--serio);
+  cursor: pointer;
+}
+.chip:hover {
+  background: var(--azul);
+}
+.chip[aria-pressed="true"] {
+  background: var(--serio);
+  color: var(--verde);
+}
+.filter-empty {
+  font-weight: 700;
+  padding: 32px 0;
+}
+.profile[hidden],
+.filter-empty[hidden] {
+  display: none;
+}
