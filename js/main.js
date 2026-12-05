@@ -249,14 +249,72 @@
   });
 
   // ---- Network sign-up (comunidade.html) ----
-  // No backend yet: opens the visitor's email app with the profile filled in.
+  // With data-endpoint: posts the answers and the photo to that address.
+  // Without it (today): opens the visitor's email app with the profile filled in; they attach the photo there.
   const rede = document.querySelector("#form-rede");
   if (rede) {
-    rede.addEventListener("submit", (e) => {
+    const foto = rede.querySelector("#r-foto");
+    const preview = rede.querySelector(".foto-preview");
+    const status = rede.querySelector(".form-status");
+    const MAX = 5 * 1024 * 1024;
+    const say = (pt, en) => {
+      if (status) status.textContent = root.dataset.lang === "pt" ? pt : en;
+    };
+    if (foto) {
+      foto.addEventListener("change", () => {
+        const file = foto.files[0];
+        foto.setCustomValidity("");
+        if (preview) {
+          if (preview.src) URL.revokeObjectURL(preview.src);
+          preview.hidden = true;
+          preview.removeAttribute("src");
+        }
+        if (!file) return;
+        if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
+          foto.setCustomValidity(root.dataset.lang === "pt" ? "Use uma imagem JPG, PNG ou WebP." : "Use a JPG, PNG or WebP image.");
+        } else if (file.size > MAX) {
+          foto.setCustomValidity(root.dataset.lang === "pt" ? "A foto passa de 5 MB." : "The photo is over 5 MB.");
+        }
+        if (!foto.validity.valid) {
+          foto.reportValidity();
+          return;
+        }
+        if (preview) {
+          preview.src = URL.createObjectURL(file);
+          preview.alt = file.name;
+          preview.hidden = false;
+        }
+      });
+    }
+
+    rede.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!rede.reportValidity()) return;
       const d = new FormData(rede);
       const pt = root.dataset.lang === "pt";
+      const file = foto && foto.files[0];
+
+      if (rede.dataset.endpoint) {
+        const btn = rede.querySelector("[type=submit]");
+        btn.disabled = true;
+        say("Enviando…", "Sending…");
+        try {
+          const res = await fetch(rede.dataset.endpoint, { method: "POST", body: d, headers: { Accept: "application/json" } });
+          if (!res.ok) throw new Error(res.status);
+          rede.reset();
+          if (preview) preview.hidden = true;
+          say("Recebido! Obrigado. Vamos colocar seu perfil no site em breve.", "Received, thank you! We'll add your profile to the site soon.");
+        } catch (err) {
+          say(
+            "Não deu para enviar agora. Tente de novo ou escreva para " + rede.dataset.email + ".",
+            "Couldn't send right now. Try again or write to " + rede.dataset.email + "."
+          );
+        } finally {
+          btn.disabled = false;
+        }
+        return;
+      }
+
       const subject = (pt ? "Rede de brasileiros em Harvard: " : "Network of Brazilians at Harvard: ") + d.get("nome");
       const body = [
         `${pt ? "Nome" : "Name"}: ${d.get("nome")}`,
@@ -268,15 +326,21 @@
         `${pt ? "O que faz" : "What I do"}: ${d.get("faz")}`,
         `LinkedIn: ${d.get("linkedin") || "-"}`,
         `${pt ? "Sobre mim" : "About me"}: ${d.get("bio") || "-"}`,
+        `${pt ? "Foto" : "Photo"}: ${file ? file.name + (pt ? " (em anexo)" : " (attached)") : "-"}`,
         "",
         pt ? "Autorizo a HBASS a publicar essas informações no site." : "I allow HBASS to publish this information on the website.",
       ].join("\n");
       window.location.href = `mailto:${rede.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      const status = rede.querySelector(".form-status");
-      if (status) {
-        status.textContent = pt
-          ? "Obrigado! Seu app de email vai abrir com tudo preenchido. Anexe uma foto, se quiser, e envie."
-          : "Thank you! Your email app will open with everything filled in. Attach a photo if you like, and send.";
+      if (file) {
+        say(
+          `Seu app de email vai abrir com tudo preenchido. Anexe a foto "${file.name}" e envie.`,
+          `Your email app will open with everything filled in. Attach the photo "${file.name}" and send.`
+        );
+      } else {
+        say(
+          "Obrigado! Seu app de email vai abrir com tudo preenchido. Anexe uma foto, se quiser, e envie.",
+          "Thank you! Your email app will open with everything filled in. Attach a photo if you like, and send."
+        );
       }
     });
   }

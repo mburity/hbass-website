@@ -67,14 +67,14 @@
               <span class="filters-label" id="filtro-escola"><span class="pt">Escola</span><span class="en">School</span></span>
               <button class="chip" type="button" data-group="school" data-filter="" aria-pressed="true"><span class="pt">Todas</span><span class="en">All</span></button>
               <button class="chip" type="button" data-group="school" data-filter="college" aria-pressed="false" title="Harvard College">College</button>
-              <button class="chip" type="button" data-group="school" data-filter="hks" aria-pressed="false" title="Harvard Kennedy School">HKS</button>
-              <button class="chip" type="button" data-group="school" data-filter="hbs" aria-pressed="false" title="Harvard Business School">HBS</button>
+              <button class="chip" type="button" data-group="school" data-filter="hsph" aria-pressed="false" title="Harvard T.H. Chan School of Public Health">Chan (HSPH)</button>
+              <button class="chip" type="button" data-group="school" data-filter="gsas" aria-pressed="false" title="Harvard Griffin GSAS">GSAS</button>
               <button class="chip" type="button" data-group="school" data-filter="gsd" aria-pressed="false" title="Harvard Graduate School of Design">GSD</button>
+              <button class="chip" type="button" data-group="school" data-filter="hbs" aria-pressed="false" title="Harvard Business School">HBS</button>
+              <button class="chip" type="button" data-group="school" data-filter="hgse" aria-pressed="false" title="Harvard Graduate School of Education">HGSE</button>
+              <button class="chip" type="button" data-group="school" data-filter="hks" aria-pressed="false" title="Harvard Kennedy School">HKS</button>
               <button class="chip" type="button" data-group="school" data-filter="hls" aria-pressed="false" title="Harvard Law School">HLS</button>
               <button class="chip" type="button" data-group="school" data-filter="hms" aria-pressed="false" title="Harvard Medical School">HMS</button>
-              <button class="chip" type="button" data-group="school" data-filter="hsph" aria-pressed="false" title="Harvard T.H. Chan School of Public Health">Chan (HSPH)</button>
-              <button class="chip" type="button" data-group="school" data-filter="hgse" aria-pressed="false" title="Harvard Graduate School of Education">HGSE</button>
-              <button class="chip" type="button" data-group="school" data-filter="gsas" aria-pressed="false" title="Harvard Griffin GSAS">GSAS</button>
             </div>
             <div class="filter-row" role="group" aria-labelledby="filtro-vinculo">
               <span class="filters-label" id="filtro-vinculo"><span class="pt">Vínculo</span><span class="en">Role</span></span>
@@ -416,10 +416,11 @@
             <h2 class="en">Join the <span class="hl hl-verde">network</span></h2>
             <p class="pt">Estuda, pesquisa ou já passou por Harvard? Preencha o formulário e a gente coloca seu perfil nesta página.</p>
             <p class="en">Studying or researching at Harvard, or an alum? Fill in the form and we'll add your profile to this page.</p>
-            <p class="pt">Ao enviar, seu app de email abre com tudo preenchido. Se quiser, anexe uma foto antes de mandar.</p>
-            <p class="en">When you send it, your email app opens with everything filled in. Attach a photo if you like, then send.</p>
+            <p class="pt">Ao enviar, seu app de email abre com tudo preenchido. Anexe a foto que você escolheu e mande.</p>
+            <p class="en">When you send it, your email app opens with everything filled in. Attach the photo you picked and send.</p>
           </div>
-          <form class="form" id="form-rede" data-email="harvard.hbass@gmail.com">
+          <!-- EDIT: add data-endpoint="https://…" (a form service that accepts files) to send the answers and the photo directly, without the email app. -->
+          <form class="form" id="form-rede" data-email="harvard.hbass@gmail.com" data-endpoint="">
             <div class="form-row">
               <div class="field">
                 <label for="r-nome"><span class="pt">Nome</span><span class="en">Name</span></label>
@@ -453,18 +454,18 @@
                 <select id="r-escola" name="escola" required>
                   <option value="">—</option>
                   <option>Harvard College</option>
-                  <option>Harvard Kennedy School</option>
                   <option>Harvard Business School</option>
+                  <option>Harvard Divinity School</option>
+                  <option>Harvard Extension School</option>
                   <option>Harvard Graduate School of Design</option>
-                  <option>Harvard Law School</option>
-                  <option>Harvard Medical School</option>
-                  <option>Harvard T.H. Chan School of Public Health</option>
                   <option>Harvard Graduate School of Education</option>
                   <option>Harvard Griffin GSAS</option>
-                  <option>Harvard SEAS</option>
-                  <option>Harvard Divinity School</option>
+                  <option>Harvard Kennedy School</option>
+                  <option>Harvard Law School</option>
+                  <option>Harvard Medical School</option>
                   <option>Harvard School of Dental Medicine</option>
-                  <option>Harvard Extension School</option>
+                  <option>Harvard SEAS</option>
+                  <option>Harvard T.H. Chan School of Public Health</option>
                   <option>Fellows / Advanced Leadership Initiative</option>
                 </select>
               </div>
@@ -484,8 +485,14 @@
               </div>
             </div>
             <div class="field">
-              <label for="r-bio"><span class="pt">Uma frase sobre você</span><span class="en">One line about you</span></label>
+              <label for="r-bio"><span class="pt">Sobre você:</span><span class="en">About you:</span></label>
               <textarea id="r-bio" name="bio" maxlength="300"></textarea>
+            </div>
+            <div class="field field-foto">
+              <label for="r-foto"><span class="pt">Foto</span><span class="en">Photo</span></label>
+              <input id="r-foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="r-foto-dica" />
+              <p class="field-hint" id="r-foto-dica"><span class="pt">JPG ou PNG, até 5 MB. De preferência vertical, com o rosto bem visível.</span><span class="en">JPG or PNG, up to 5 MB. Ideally portrait, with your face clearly visible.</span></p>
+              <img class="foto-preview" alt="" hidden />
             </div>
             <div class="checks">
               <label><input type="checkbox" name="autorizo" required /> <span class="pt">Autorizo a HBASS a publicar essas informações no site.</span><span class="en">I allow HBASS to publish this information on the website.</span></label>

@@ -72,4 +72,5 @@ Edit both. Spots that change each term are marked with `<!-- EDIT -->` (team, me
 - [ ] Comunidade filters: each profile has `data-school` (college, hks, hbs, gsd, hls, hms, hsph, hgse, gsas) and `data-role` (undergrad, graduate, researcher, professor). Roles were guessed (Harvard College = undergrad, everyone else = graduate student): confirm them. Nobody is tagged researcher or professor yet, so those filters show "Ninguém com esses filtros".
 - [ ] Home: replace the **X** in "X alunos impactados" with the real number.
 - [ ] Replace the Unsplash stock photos with HBASS event photos as they become available.
+- [ ] "Entre para a rede" (Comunidade) has a photo field. Without a backend the photo cannot travel in the email link: the visitor attaches it in their email app. To receive it directly, put a form service address that accepts files in `data-endpoint` on `#form-rede`; the form then posts everything, photo included.
 - [ ] Sign-up form: there is no backend, so it opens the visitor's email app. To use a Microsoft/Google Form, replace the form with a link or button to it.

@@ -1739,3 +1739,39 @@ fieldset.field {
 .section-tight {
   padding-block: clamp(32px, 4.5vw, 60px);
 }
+
+/* Sign-up form: photo upload */
+.field input[type="file"] {
+  padding: 8px;
+  cursor: pointer;
+}
+.field input[type="file"]::file-selector-button {
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  margin-right: 14px;
+  border: var(--line);
+  background: var(--verde);
+  color: var(--serio);
+  cursor: pointer;
+}
+.field input[type="file"]::file-selector-button:hover {
+  background: var(--azul);
+}
+.field-hint {
+  font-size: 0.8rem;
+  margin: 8px 0 0;
+}
+.foto-preview {
+  display: block;
+  margin-top: 12px;
+  width: 120px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: var(--line);
+}
+.foto-preview[hidden] {
+  display: none;
+}
