@@ -1733,7 +1733,7 @@ fieldset.field {
   display: none;
 }
 
-/* Comunidade: half the usual top space above the tabs */
-.section-tight-top {
-  padding-top: clamp(32px, 4.5vw, 60px);
+/* Comunidade list: half the usual space above the tabs and below "Carregar mais" */
+.section-tight {
+  padding-block: clamp(32px, 4.5vw, 60px);
 }
