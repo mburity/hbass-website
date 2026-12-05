@@ -7,9 +7,9 @@ It is plain HTML, CSS and JavaScript, with no build step. Portuguese is the defa
 
 | File             | Page                                                         |
 | ---------------- | ------------------------------------------------------------ |
-| `index.html`     | Início: hero, team statement, numbers, areas, mentoria, agenda |
+| `index.html`     | Início: hero, numbers, areas, mentoria, the team (links to Sobre), agenda |
 | `sobre.html`     | Sobre: what we do, areas & team, partner organizations       |
-| `comunidade.html` | Comunidade: one profile per person (photo, what they do, what they study, LinkedIn) |
+| `comunidade.html` | Comunidade: Brazilians at Harvard, HBASS members or not (photo, what they do, what they study, LinkedIn) |
 | `programas.html` | Programas: mentorship (what, who, timeline), mentors call, Brasil em Harvard, full agenda |
 | `participe.html` | Participe: ways to join, sign-up form, contacts, FAQ         |
 
