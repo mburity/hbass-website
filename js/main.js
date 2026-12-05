@@ -97,26 +97,55 @@
     }
   }
 
-  // ---- Carousel (Sobre → Parcerias): arrows scroll one item at a time ----
-  document.querySelectorAll(".carousel-btn").forEach((btn) => {
-    const track = document.getElementById(btn.getAttribute("aria-controls"));
-    if (!track) return;
-    const step = () => {
-      const item = track.firstElementChild;
-      return item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
-    };
-    btn.addEventListener("click", () => track.scrollBy({ left: step() * Number(btn.dataset.dir), behavior: "smooth" }));
-  });
+  // ---- Carousel (Sobre → Parcerias): endless loop, slides by itself, arrows move one partner ----
   document.querySelectorAll(".logos[id]").forEach((track) => {
-    const btns = document.querySelectorAll(`.carousel-btn[aria-controls="${track.id}"]`);
-    const update = () =>
-      btns.forEach((b) => {
-        const back = b.dataset.dir === "-1";
-        b.disabled = back ? track.scrollLeft <= 2 : track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    const items = [...track.children];
+    if (items.length < 2) return;
+    // a copy of every logo after the originals, so the end runs straight into the start
+    items.forEach((li) => {
+      const copy = li.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.inert = true;
+      track.appendChild(copy);
+    });
+    const firstCopy = track.children[items.length];
+    const loopWidth = () => firstCopy.offsetLeft - items[0].offsetLeft;
+    const step = () => items[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+    const jump = (x) => {
+      track.style.scrollBehavior = "auto";
+      track.scrollLeft = x;
+      track.style.scrollBehavior = "";
+    };
+    const move = (dir) => {
+      const w = loopWidth();
+      if (dir > 0 && track.scrollLeft >= w - 2) jump(track.scrollLeft - w);
+      if (dir < 0 && track.scrollLeft <= 2) jump(track.scrollLeft + w);
+      track.scrollBy({ left: step() * dir, behavior: "smooth" });
+    };
+    document.querySelectorAll(`.carousel-btn[aria-controls="${track.id}"]`).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        move(Number(btn.dataset.dir));
+        restart();
       });
-    track.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    update();
+    });
+
+    // autoplay: pauses on hover, keyboard focus, hidden tab and reduced motion
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const box = track.closest("section") || track;
+    let paused = false;
+    let timer;
+    const restart = () => {
+      clearInterval(timer);
+      if (still) return;
+      timer = setInterval(() => {
+        if (!paused && !document.hidden) move(1);
+      }, 3500);
+    };
+    box.addEventListener("mouseenter", () => (paused = true));
+    box.addEventListener("mouseleave", () => (paused = false));
+    box.addEventListener("focusin", () => (paused = true));
+    box.addEventListener("focusout", () => (paused = false));
+    restart();
   });
 
   // ---- Tabs (Comunidade: Atualmente / Alumni) ----
