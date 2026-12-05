@@ -1722,3 +1722,13 @@ fieldset.field {
 .filter-empty[hidden] {
   display: none;
 }
+
+/* Comunidade: "Carregar mais" under each list */
+.load-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 56px;
+}
+.load-more button[hidden] {
+  display: none;
+}

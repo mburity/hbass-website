@@ -147,34 +147,70 @@
     if (panel) select(tabs.find((t) => t.getAttribute("aria-controls") === panel.id));
   });
 
-  // ---- Filters (Comunidade: school + role, applied to both tabs) ----
-  const filters = document.querySelector(".filters");
-  if (filters) {
+  // ---- People lists (Comunidade): school + role filters, 2 rows at a time + "Load more" ----
+  const panels = [...document.querySelectorAll("[role=tabpanel]")].filter((p) => p.querySelector(".profiles"));
+  if (panels.length) {
+    const ROWS = 2;
     const active = { school: "", role: "" };
+    const rows = new Map(panels.map((p) => [p, ROWS])); // rows shown per list
+    const cols = (list) => getComputedStyle(list).gridTemplateColumns.split(" ").length || 1;
     const apply = () => {
-      document.querySelectorAll("[role=tabpanel]").forEach((panel) => {
-        let shown = 0;
-        panel.querySelectorAll(".profile").forEach((p) => {
-          const ok =
-            (!active.school || p.dataset.school === active.school) && (!active.role || p.dataset.role === active.role);
-          p.hidden = !ok;
-          if (ok) shown++;
-        });
+      panels.forEach((panel) => {
+        const list = panel.querySelector(".profiles");
+        const limit = rows.get(panel) * cols(list);
+        const matches = [...list.querySelectorAll(".profile")].filter(
+          (p) => (!active.school || p.dataset.school === active.school) && (!active.role || p.dataset.role === active.role)
+        );
+        list.querySelectorAll(".profile").forEach((p) => (p.hidden = true));
+        matches.slice(0, limit).forEach((p) => (p.hidden = false));
         const empty = panel.querySelector(".filter-empty");
-        if (empty) empty.hidden = shown > 0;
+        if (empty) empty.hidden = matches.length > 0;
+        const btn = panel.querySelector(".load-more button");
+        if (btn) {
+          btn.hidden = matches.length <= limit;
+          btn.querySelector(".load-more-count").textContent = `(${matches.length - limit})`;
+        }
         const count = document.querySelector(`[aria-controls="${panel.id}"] .tab-count`);
-        if (count) count.textContent = shown;
+        if (count) count.textContent = matches.length;
       });
     };
-    filters.querySelectorAll(".chip").forEach((chip) => {
+    panels.forEach((panel) => {
+      const btn = panel.querySelector(".load-more button");
+      if (btn)
+        btn.addEventListener("click", () => {
+          rows.set(panel, rows.get(panel) + ROWS);
+          apply();
+        });
+    });
+    document.querySelectorAll(".filters .chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         const group = chip.dataset.group;
         active[group] = chip.dataset.filter;
-        filters.querySelectorAll(`.chip[data-group="${group}"]`).forEach((c) => {
+        document.querySelectorAll(`.filters .chip[data-group="${group}"]`).forEach((c) => {
           c.setAttribute("aria-pressed", String(c === chip));
         });
+        panels.forEach((p) => rows.set(p, ROWS)); // new filter: back to 2 rows
         apply();
       });
+    });
+    // a link to a profile further down the list (e.g. #lucas-ono) opens enough rows to show it
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && target.classList.contains("profile")) {
+      const panel = target.closest("[role=tabpanel]");
+      const list = panel.querySelector(".profiles");
+      const i = [...list.querySelectorAll(".profile")].indexOf(target);
+      rows.set(panel, Math.max(ROWS, Math.ceil((i + 1) / cols(list))));
+    }
+    apply();
+    // a hidden list has no grid to measure: lay it out again once its tab opens
+    document.querySelectorAll("[role=tab]").forEach((t) => {
+      t.addEventListener("click", apply);
+      t.addEventListener("keyup", apply);
+    });
+    if (target && target.classList.contains("profile")) target.scrollIntoView();
+    let w = innerWidth;
+    addEventListener("resize", () => {
+      if (innerWidth !== w) (w = innerWidth), apply();
     });
   }
 
