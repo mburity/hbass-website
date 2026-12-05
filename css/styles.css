@@ -1777,7 +1777,7 @@ fieldset.field {
 }
 
 /* Page titles: the color bar slides in behind the key word (slow start, fast finish),
-   and the word (or "Harvard" on the home page) leans from upright into italic */
+   and the word (or "Harvard" on the home page) tilts from upright to slanted */
 .hl-slide {
   --hl-c: var(--azul);
   background: linear-gradient(var(--hl-c), var(--hl-c)) no-repeat 0 0 / 0% 100%;
@@ -1798,44 +1798,17 @@ fieldset.field {
   }
 }
 .to-italic {
-  position: relative;
   display: inline-block;
-}
-.ti-up,
-.ti-it {
-  display: inline-block;
-}
-.ti-up {
-  position: absolute;
-  inset: 0 auto auto 0;
   font-style: normal;
-  transform-origin: 50% 80%;
-  animation: ti-lean 0.9s ease-in-out 1.4s both;
+  transform-origin: 50% 100%;
+  animation: lean 0.9s cubic-bezier(0.65, 0, 0.35, 1) 1.4s both;
 }
-.ti-it {
-  animation: ti-show 0.9s ease-in-out 1.4s both;
-}
-@keyframes ti-lean {
-  0% {
+@keyframes lean {
+  from {
     transform: skewX(0deg);
-    opacity: 1;
   }
-  70% {
-    transform: skewX(-11deg);
-    opacity: 1;
-  }
-  100% {
-    transform: skewX(-11deg);
-    opacity: 0;
-  }
-}
-@keyframes ti-show {
-  0%,
-  65% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
+  to {
+    transform: skewX(-12deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1843,10 +1816,8 @@ fieldset.field {
     animation: none;
     background-size: 100% 100%;
   }
-  .ti-up {
-    display: none;
-  }
-  .ti-it {
+  .to-italic {
     animation: none;
+    transform: skewX(-12deg);
   }
 }
