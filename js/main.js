@@ -93,6 +93,28 @@
     }
   }
 
+  // ---- Carousel (Sobre → Parcerias): arrows scroll one item at a time ----
+  document.querySelectorAll(".carousel-btn").forEach((btn) => {
+    const track = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!track) return;
+    const step = () => {
+      const item = track.firstElementChild;
+      return item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
+    };
+    btn.addEventListener("click", () => track.scrollBy({ left: step() * Number(btn.dataset.dir), behavior: "smooth" }));
+  });
+  document.querySelectorAll(".logos[id]").forEach((track) => {
+    const btns = document.querySelectorAll(`.carousel-btn[aria-controls="${track.id}"]`);
+    const update = () =>
+      btns.forEach((b) => {
+        const back = b.dataset.dir === "-1";
+        b.disabled = back ? track.scrollLeft <= 2 : track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      });
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
+
   // ---- Footer year ----
   document.querySelectorAll("[data-year]").forEach((el) => {
     el.textContent = new Date().getFullYear();

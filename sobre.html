@@ -33,17 +33,16 @@
     </header>
 
     <main id="main">
-      <section class="page-hero on-azul">
-        <div class="container split">
-          <div>
+      <section class="hero-bleed on-azul">
+          <div class="hero-bleed-text">
             <span class="label"><span class="pt">Sobre</span><span class="en">About</span></span>
             <h1 class="pt">Conheça <span class="hl hl-verde"><em>nosso</em></span> time</h1>
             <h1 class="en">Meet <span class="hl hl-verde"><em>our</em></span> team</h1>
             <p class="lead pt">A HBASS é a associação de brasileiros da Universidade de Harvard: estudantes, pesquisadores e profissionais em Cambridge.</p>
             <p class="lead en">HBASS is the association of Brazilians at Harvard University: students, researchers and professionals in Cambridge.</p>
           </div>
-          <div class="media"><img src="assets/img/fotos/time.jpg" alt="Time HBASS, gestão 26–27" style="object-position: center 30%" /></div>
-        </div>
+          <!-- full height of the section, never cropped (the photo keeps its 4:5 shape) -->
+          <img class="hero-bleed-img" src="assets/img/fotos/time.jpg" alt="Time HBASS, gestão 26–27" width="1080" height="1350" />
       </section>
 
       <!-- What we do -->
@@ -79,10 +78,10 @@
         <div class="container">
           <h2 class="pt">Áreas &amp; <em>time</em></h2>
           <h2 class="en">Teams &amp; <em>people</em></h2>
-          <p class="pt" style="margin-bottom: 32px">Um time voluntário, renovado a cada gestão. Clique no <strong>+</strong> para ver as fotos.</p>
-          <p class="en" style="margin-bottom: 32px">A volunteer team, renewed every term. Click <strong>+</strong> to see the photos.</p>
+          <p class="pt" style="margin-bottom: 32px">Um time voluntário, renovado a cada gestão.</p>
+          <p class="en" style="margin-bottom: 32px">A volunteer team, renewed every term.</p>
 
-          <!-- EDIT: update names and photos each term ("gestão") -->
+          <!-- EDIT: update names and photos each term ("gestão"). People without a photo get a blue rectangle (.no-photo). -->
           <div>
             <div class="team-area acc">
               <div>
@@ -91,62 +90,32 @@
                 <p class="desc en">2026–27 term</p>
               </div>
               <ul class="people">
-                <li><span class="name">Mariana Ferreira</span><span class="role"><span class="pt">Co-presidente</span><span class="en">Co-president</span></span><span class="school">Graduate School of Design · Master in Design Studies</span></li>
-                <li><span class="name">Felipe Conceição</span><span class="role"><span class="pt">Co-presidente</span><span class="en">Co-president</span></span><span class="school">Harvard Kennedy School · Master in Public Administration</span></li>
+                <li><span class="name">Mariana Ferreira</span><span class="role"><span class="pt">Co-presidente</span><span class="en">Co-president</span></span><span class="school">Master in Design Studies · Harvard Graduate School of Design</span></li>
+                <li><span class="name">Felipe Conceição</span><span class="role"><span class="pt">Co-presidente</span><span class="en">Co-president</span></span><span class="school">Master in Public Administration · Harvard Kennedy School</span></li>
               </ul>
-              <button class="acc-toggle" type="button" aria-expanded="false" aria-controls="t-presidencia" data-pt-open="Ver fotos da Presidência" data-pt-close="Fechar fotos" data-en-open="See Presidency photos" data-en-close="Close photos"></button>
+              <button class="acc-toggle" type="button" aria-expanded="false" aria-controls="t-presidencia" data-pt-open="Ver fotos: Presidência" data-pt-close="Fechar fotos" data-en-open="See photos: Presidency" data-en-close="Close photos"></button>
               <div class="acc-panel" id="t-presidencia"><div><div class="acc-inner team-photos">
-                <div class="media"><img src="assets/img/time/mariana-ferreira-presidencia.jpg" alt="Mariana Ferreira" loading="lazy" /></div>
-                <div class="media"><img src="assets/img/time/felipe-conceicao-presidencia.jpg" alt="Felipe Conceição" loading="lazy" /></div>
+                <figure><div class="media"><img src="assets/img/time/mariana-ferreira-presidencia.jpg" alt="Mariana Ferreira" loading="lazy" /></div><figcaption>Mariana Ferreira</figcaption></figure>
+                <figure><div class="media"><img src="assets/img/time/felipe-conceicao-presidencia.jpg" alt="Felipe Conceição" loading="lazy" /></div><figcaption>Felipe Conceição</figcaption></figure>
               </div></div></div>
             </div>
 
             <div class="team-area acc">
               <div>
-                <h3><span class="pt">Mentoria</span><span class="en">Mentorship</span></h3>
-                <p class="desc pt">Coordena ciclos de mentoria, parcerias e atividades de capacitação.</p>
-                <p class="desc en">Runs mentorship cycles, partnerships and training activities.</p>
+                <h3><span class="pt">Financeiro</span><span class="en">Finance</span></h3>
+                <p class="desc pt">Cuida do orçamento e da sustentabilidade financeira da HBASS.</p>
+                <p class="desc en">Manages HBASS's budget and financial sustainability.</p>
               </div>
               <ul class="people">
-                <li><span class="name">Felipe Conceição</span><span class="role">Co-head</span><span class="school">Harvard Kennedy School</span></li>
-                <li><span class="name">João Lucas Oliveira</span><span class="role">Co-head</span><span class="school">Harvard College</span></li>
+                <li><span class="name">Gabriel Caser</span><span class="role"><span class="pt">Co-head</span><span class="en">Co-head</span></span><span class="school">Harvard Kennedy School</span></li>
+                <li><span class="name">Vinícius Pacífico</span><span class="role"><span class="pt">Co-head</span><span class="en">Co-head</span></span><span class="school">Harvard Kennedy School</span></li>
+                <li><span class="name">Rodrigo Gameiro</span><span class="role"><span class="pt">Officer</span><span class="en">Officer</span></span><span class="school">Harvard Medical School</span></li>
               </ul>
-              <button class="acc-toggle" type="button" aria-expanded="false" aria-controls="t-mentoria" data-pt-open="Ver fotos da Mentoria" data-pt-close="Fechar fotos" data-en-open="See Mentorship photos" data-en-close="Close photos"></button>
-              <div class="acc-panel" id="t-mentoria"><div><div class="acc-inner team-photos">
-                <div class="media"><img src="assets/img/time/felipe-conceicao-mentoria.jpg" alt="Felipe Conceição" loading="lazy" /></div>
-                <div class="media"><img src="assets/img/time/joao-lucas-oliveira.jpg" alt="João Lucas Oliveira" loading="lazy" /></div>
-              </div></div></div>
-            </div>
-
-            <div class="team-area acc">
-              <div>
-                <h3><span class="pt">Eventos &amp; Comunidade</span><span class="en">Events &amp; Community</span></h3>
-                <p class="desc pt">Planeja e executa iniciativas que integram estudantes, pesquisadores e profissionais.</p>
-                <p class="desc en">Plans and runs initiatives that connect students, researchers and professionals.</p>
-              </div>
-              <ul class="people">
-                <li><span class="name">Guilherme Rosso</span><span class="role">Co-head</span><span class="school">PhD · Harvard Kennedy School</span></li>
-                <li><span class="name">Lucas Funaro</span><span class="role">Co-head</span><span class="school">PhD · Harvard Griffin GSAS</span></li>
-              </ul>
-              <button class="acc-toggle" type="button" aria-expanded="false" aria-controls="t-eventos" data-pt-open="Ver fotos de Eventos" data-pt-close="Fechar fotos" data-en-open="See Events photos" data-en-close="Close photos"></button>
-              <div class="acc-panel" id="t-eventos"><div><div class="acc-inner team-photos">
-                <div class="media"><img src="assets/img/time/guilherme-rosso.jpg" alt="Guilherme Rosso" loading="lazy" /></div>
-                <div class="media"><img src="assets/img/time/lucas-funaro.jpg" alt="Lucas Funaro" loading="lazy" /></div>
-              </div></div></div>
-            </div>
-
-            <div class="team-area acc">
-              <div>
-                <h3><span class="pt">Desenvolvimento</span><span class="en">Development</span></h3>
-                <p class="desc pt">Promove o crescimento pessoal, acadêmico e profissional com oportunidades de aprendizado e conexão.</p>
-                <p class="desc en">Supports personal, academic and professional growth through learning and networking.</p>
-              </div>
-              <ul class="people">
-                <li><span class="name">Maria Vittoria Voltarelli</span><span class="role">Co-head</span><span class="school">LL.M. · Harvard Law School</span></li>
-              </ul>
-              <button class="acc-toggle" type="button" aria-expanded="false" aria-controls="t-desenvolvimento" data-pt-open="Ver fotos de Desenvolvimento" data-pt-close="Fechar fotos" data-en-open="See Development photos" data-en-close="Close photos"></button>
-              <div class="acc-panel" id="t-desenvolvimento"><div><div class="acc-inner team-photos">
-                <div class="media"><img src="assets/img/time/maria-vittoria-voltarelli.jpg" alt="Maria Vittoria Voltarelli" loading="lazy" /></div>
+              <button class="acc-toggle" type="button" aria-expanded="false" aria-controls="t-financeiro" data-pt-open="Ver fotos: Financeiro" data-pt-close="Fechar fotos" data-en-open="See photos: Finance" data-en-close="Close photos"></button>
+              <div class="acc-panel" id="t-financeiro"><div><div class="acc-inner team-photos">
+                <figure><div class="media no-photo" role="img" aria-label="Gabriel Caser"></div><figcaption>Gabriel Caser</figcaption></figure>
+                <figure><div class="media no-photo" role="img" aria-label="Vinícius Pacífico"></div><figcaption>Vinícius Pacífico</figcaption></figure>
+                <figure><div class="media no-photo" role="img" aria-label="Rodrigo Gameiro"></div><figcaption>Rodrigo Gameiro</figcaption></figure>
               </div></div></div>
             </div>
 
@@ -157,36 +126,59 @@
                 <p class="desc en">Owns the brand and digital presence, keeping communication consistent with our values.</p>
               </div>
               <ul class="people">
-                <li><span class="name">Mariana Ferreira</span><span class="role">Head</span><span class="school">Graduate School of Design</span></li>
+                <li><span class="name">Fernanda Mariano</span><span class="role"><span class="pt">Co-head</span><span class="en">Co-head</span></span><span class="school">Harvard Business School</span></li>
+                <li><span class="name">Gopala Miron</span><span class="role"><span class="pt">Officer</span><span class="en">Officer</span></span><span class="school">Harvard Kennedy School</span></li>
+                <li><span class="name">Mariana Chaves</span><span class="role"><span class="pt">Officer</span><span class="en">Officer</span></span><span class="school">Harvard College</span></li>
+                <li><span class="name">Matheus Burity</span><span class="role"><span class="pt">Officer</span><span class="en">Officer</span></span><span class="school">Harvard Graduate School of Design</span></li>
               </ul>
-              <button class="acc-toggle" type="button" aria-expanded="false" aria-controls="t-comunicacao" data-pt-open="Ver fotos de Comunicação" data-pt-close="Fechar fotos" data-en-open="See Communications photos" data-en-close="Close photos"></button>
+              <button class="acc-toggle" type="button" aria-expanded="false" aria-controls="t-comunicacao" data-pt-open="Ver fotos: Comunicação" data-pt-close="Fechar fotos" data-en-open="See photos: Communications" data-en-close="Close photos"></button>
               <div class="acc-panel" id="t-comunicacao"><div><div class="acc-inner team-photos">
-                <div class="media"><img src="assets/img/time/mariana-ferreira-comunicacao.jpg" alt="Mariana Ferreira" loading="lazy" /></div>
+                <figure><div class="media no-photo" role="img" aria-label="Fernanda Mariano"></div><figcaption>Fernanda Mariano</figcaption></figure>
+                <figure><div class="media no-photo" role="img" aria-label="Gopala Miron"></div><figcaption>Gopala Miron</figcaption></figure>
+                <figure><div class="media no-photo" role="img" aria-label="Mariana Chaves"></div><figcaption>Mariana Chaves</figcaption></figure>
+                <figure><div class="media no-photo" role="img" aria-label="Matheus Burity"></div><figcaption>Matheus Burity</figcaption></figure>
               </div></div></div>
             </div>
 
             <div class="team-area acc">
               <div>
-                <h3>Officers</h3>
-                <p class="desc pt">Pontes entre suas escolas e a HBASS: representam interesses, fortalecem o diálogo institucional e divulgam iniciativas.</p>
-                <p class="desc en">Bridges between their schools and HBASS: they represent interests, strengthen dialogue and share initiatives.</p>
+                <h3><span class="pt">Mentoria</span><span class="en">Mentorship</span></h3>
+                <p class="desc pt">Coordena ciclos de mentoria, parcerias e atividades de capacitação.</p>
+                <p class="desc en">Runs mentorship cycles, partnerships and training activities.</p>
               </div>
               <ul class="people">
-                <li><span class="name">Daniel Sanches</span><span class="role">HKS Officer</span><span class="school">Master in Public Administration</span></li>
-                <li><span class="name">Livia Fares</span><span class="role">HGSE Officer</span><span class="school">Master of Education</span></li>
-                <li><span class="name">Maria Clara Rocha</span><span class="role">College Officer</span><span class="school">Government &amp; Economics</span></li>
-                <li><span class="name">Rafael Letizio</span><span class="role">GSD Officer</span><span class="school">Master in Urban Planning</span></li>
-                <li><span class="name">Rodrigo Gameiro</span><span class="role">HMS Officer</span><span class="school">Master of Medical Science</span></li>
-                <li><span class="name">Sandra Boccia</span><span class="role">Fellows Officer</span><span class="school">Advanced Leadership Initiative</span></li>
+                <li><span class="name">Michelle Baruhm</span><span class="role"><span class="pt">Co-head</span><span class="en">Co-head</span></span><span class="school">Harvard Law School</span></li>
+                <li><span class="name">João Lucas Oliveira</span><span class="role"><span class="pt">Co-head</span><span class="en">Co-head</span></span><span class="school">Harvard College</span></li>
+                <li><span class="name">Bianca Lopes</span><span class="role"><span class="pt">Officer</span><span class="en">Officer</span></span><span class="school">Harvard T.H. Chan School of Public Health</span></li>
               </ul>
-              <button class="acc-toggle" type="button" aria-expanded="false" aria-controls="t-officers" data-pt-open="Ver fotos dos Officers" data-pt-close="Fechar fotos" data-en-open="See Officers photos" data-en-close="Close photos"></button>
-              <div class="acc-panel" id="t-officers"><div><div class="acc-inner team-photos">
-                <div class="media"><img src="assets/img/time/daniel-sanches.jpg" alt="Daniel Sanches" loading="lazy" /></div>
-                <div class="media"><img src="assets/img/time/livia-fares.jpg" alt="Livia Fares" loading="lazy" /></div>
-                <div class="media"><img src="assets/img/time/maria-clara-rocha.jpg" alt="Maria Clara Rocha" loading="lazy" /></div>
-                <div class="media"><img src="assets/img/time/rafael-letizio.jpg" alt="Rafael Letizio" loading="lazy" /></div>
-                <div class="media"><img src="assets/img/time/rodrigo-gameiro.jpg" alt="Rodrigo Gameiro" loading="lazy" /></div>
-                <div class="media"><img src="assets/img/time/sandra-boccia.jpg" alt="Sandra Boccia" loading="lazy" /></div>
+              <button class="acc-toggle" type="button" aria-expanded="false" aria-controls="t-mentoria" data-pt-open="Ver fotos: Mentoria" data-pt-close="Fechar fotos" data-en-open="See photos: Mentorship" data-en-close="Close photos"></button>
+              <div class="acc-panel" id="t-mentoria"><div><div class="acc-inner team-photos">
+                <figure><div class="media no-photo" role="img" aria-label="Michelle Baruhm"></div><figcaption>Michelle Baruhm</figcaption></figure>
+                <figure><div class="media no-photo" role="img" aria-label="João Lucas Oliveira"></div><figcaption>João Lucas Oliveira</figcaption></figure>
+                <figure><div class="media no-photo" role="img" aria-label="Bianca Lopes"></div><figcaption>Bianca Lopes</figcaption></figure>
+              </div></div></div>
+            </div>
+
+            <div class="team-area acc">
+              <div>
+                <h3><span class="pt">Eventos &amp; Comunidade</span><span class="en">Events &amp; Community</span></h3>
+                <p class="desc pt">Planeja e executa iniciativas que integram estudantes, pesquisadores e profissionais.</p>
+                <p class="desc en">Plans and runs initiatives that connect students, researchers and professionals.</p>
+              </div>
+              <ul class="people">
+                <li><span class="name">Clara Marques</span><span class="role"><span class="pt">Co-head</span><span class="en">Co-head</span></span><span class="school">Harvard Kennedy School</span></li>
+                <li><span class="name">Lucas Moreno</span><span class="role"><span class="pt">Co-head</span><span class="en">Co-head</span></span><span class="school">Harvard College</span></li>
+                <li><span class="name">Luiza Louback</span><span class="role"><span class="pt">Officer</span><span class="en">Officer</span></span><span class="school">Harvard Griffin GSAS</span></li>
+                <li><span class="name">Ana Beatriz Lima</span><span class="role"><span class="pt">Officer</span><span class="en">Officer</span></span><span class="school">Harvard Graduate School of Design</span></li>
+                <li><span class="name">Lucas Ono</span><span class="role"><span class="pt">Officer</span><span class="en">Officer</span></span><span class="school">Harvard Medical School</span></li>
+              </ul>
+              <button class="acc-toggle" type="button" aria-expanded="false" aria-controls="t-eventos" data-pt-open="Ver fotos: Eventos &amp; Comunidade" data-pt-close="Fechar fotos" data-en-open="See photos: Events &amp; Community" data-en-close="Close photos"></button>
+              <div class="acc-panel" id="t-eventos"><div><div class="acc-inner team-photos">
+                <figure><div class="media no-photo" role="img" aria-label="Clara Marques"></div><figcaption>Clara Marques</figcaption></figure>
+                <figure><div class="media no-photo" role="img" aria-label="Lucas Moreno"></div><figcaption>Lucas Moreno</figcaption></figure>
+                <figure><div class="media no-photo" role="img" aria-label="Luiza Louback"></div><figcaption>Luiza Louback</figcaption></figure>
+                <figure><div class="media no-photo" role="img" aria-label="Ana Beatriz Lima"></div><figcaption>Ana Beatriz Lima</figcaption></figure>
+                <figure><div class="media no-photo" role="img" aria-label="Lucas Ono"></div><figcaption>Lucas Ono</figcaption></figure>
               </div></div></div>
             </div>
           </div>
@@ -197,14 +189,26 @@
       <section class="section on-azul">
         <div class="container">
           <div class="section-head">
-            <h2 class="pt">Parcerias</h2>
-            <h2 class="en">Partners</h2>
-            <p class="pt">Organizações com quem já realizamos iniciativas.</p>
-            <p class="en">Organizations we have worked with.</p>
+            <div>
+              <h2 class="pt">Parcerias</h2>
+              <h2 class="en">Partners</h2>
+              <p class="pt" style="margin-top: 12px">Organizações com quem já realizamos iniciativas.</p>
+              <p class="en" style="margin-top: 12px">Organizations we have worked with.</p>
+            </div>
+            <div class="carousel-nav">
+              <button class="carousel-btn" type="button" data-dir="-1" aria-controls="parceiros" data-pt-aria-label="Parceiros anteriores" data-en-aria-label="Previous partners" aria-label="Parceiros anteriores">←</button>
+              <button class="carousel-btn" type="button" data-dir="1" aria-controls="parceiros" data-pt-aria-label="Próximos parceiros" data-en-aria-label="Next partners" aria-label="Próximos parceiros">→</button>
+            </div>
           </div>
           <!-- EDIT: logos keep their original colors; use files with a transparent background.
-               The Lemann logo still loads from fundacaolemann.org.br (their site blocks automated downloads); save it as assets/img/parceiros/fundacao-lemann.svg and update the src. -->
-          <ul class="logos">
+               The Lemann, DRCLAS and Territorio logos load from their own sites. Arrows scroll the list (js/main.js, Carousel). -->
+          <ul class="logos" id="parceiros">
+            <li>
+              <div class="logo"><img src="https://www.drclas.harvard.edu/sites/g/files/omnuum12451/files/hwp_hyard/logo/LOGO%20DRCLAS_Harvard_CMYK%20%281%29.svg" alt="David Rockefeller Center for Latin American Studies" loading="lazy" /></div>
+              <h3>DRCLAS</h3>
+              <p class="pt">David Rockefeller Center for Latin American Studies: o centro de estudos latino-americanos de Harvard, com escritório no Brasil.</p>
+              <p class="en">David Rockefeller Center for Latin American Studies: Harvard&#39;s center for Latin American studies, with an office in Brazil.</p>
+            </li>
             <li>
               <div class="logo logo-sq"><img src="assets/img/parceiros/brazil-caucus.png" alt="Brazil Caucus" loading="lazy" /></div>
               <h3>HKS Brazil Caucus</h3>
@@ -228,6 +232,12 @@
               <h3>Fundação Estudar</h3>
               <p class="pt">Encontros do ciclo Brasil em Harvard para futuros candidatos.</p>
               <p class="en">Brasil em Harvard meetings for future applicants.</p>
+            </li>
+            <li>
+              <div class="logo"><img src="https://territorioassociation.mit.edu/assets/logo/stacked.svg" alt="Territorio, Latin American Urban Policy Association at MIT" loading="lazy" /></div>
+              <h3>Territorio · MIT</h3>
+              <p class="pt">Associação de política urbana latino-americana do MIT.</p>
+              <p class="en">The Latin American urban policy association at MIT.</p>
             </li>
           </ul>
         </div>

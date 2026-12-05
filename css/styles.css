@@ -1508,3 +1508,115 @@ fieldset.field {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* People without a photo yet: a plain blue rectangle */
+.media.no-photo {
+  background: var(--azul);
+}
+.on-azul .media.no-photo {
+  background: var(--branco);
+}
+.team-photos figure {
+  margin: 0;
+}
+.team-photos figcaption {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.profile .media {
+  aspect-ratio: 4 / 5;
+}
+
+/* Sobre: text on the left, photo running the full height of the section
+   to the right edge of the screen, at its own proportion (no cropping) */
+.hero-bleed {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.hero-bleed-text {
+  /* left edge lines up with .container */
+  padding: 48px clamp(32px, 5vw, 64px) 48px max(var(--gutter), (100% - var(--max)) / 2);
+}
+.hero-bleed-text h1 {
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+}
+.hero-bleed-text .lead {
+  margin-bottom: 0;
+  max-width: 48ch;
+}
+.hero-bleed-img {
+  height: clamp(480px, calc(100svh - 74px), 720px);
+  width: auto;
+  max-width: 50vw;
+  object-fit: contain;
+}
+@media (max-width: 860px) {
+  .hero-bleed {
+    grid-template-columns: 1fr;
+  }
+  .hero-bleed-text {
+    padding: 40px var(--gutter);
+  }
+  .hero-bleed-img {
+    height: auto;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* Partners carousel: 4 at a time on desktop, arrows move one by one */
+.logos {
+  --per: 4;
+  --gap: clamp(24px, 3vw, 40px);
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.logos::-webkit-scrollbar {
+  display: none;
+}
+.logos li {
+  flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
+  scroll-snap-align: start;
+}
+@media (max-width: 900px) {
+  .logos {
+    --per: 2;
+    gap: var(--gap);
+  }
+}
+@media (max-width: 520px) {
+  .logos {
+    --per: 1;
+  }
+}
+.carousel-nav {
+  display: flex;
+  gap: 8px;
+}
+.carousel-btn {
+  width: 48px;
+  height: 48px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border: var(--line);
+  background: transparent;
+  color: var(--serio);
+  cursor: pointer;
+}
+.carousel-btn:hover:not(:disabled) {
+  background: var(--serio);
+  color: var(--verde);
+}
+.carousel-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}

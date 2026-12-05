@@ -25,7 +25,7 @@ It is plain HTML, CSS and JavaScript, with no build step. Portuguese is the defa
 
 ```
 assets/img/fotos/      campus photos cropped from the Instagram posts (no post text)
-assets/img/time/       team portraits (the "Conheça nosso time" posts)
+assets/img/time/       portraits: only Mariana and Felipe for now; everyone else shows a blue rectangle (.no-photo)
 assets/img/eventos/    event posts shown when an agenda row is opened
 assets/img/parceiros/  partner logos (cropped from invitations; low-res)
 ```
@@ -38,7 +38,9 @@ assets/img/parceiros/  partner logos (cropped from invitations; low-res)
 
 **Slideshow.** Each `<figure class="slide">` in `index.html` is one slide. Slides change on their own every 5 seconds, with no controls. Use wide (landscape) photos at least 1920 px wide. The text sits on the left, so keep the subject on the right.
 
-**Partner logos** (Sobre → Parcerias) sit directly on the blue, with no boxes. CSS turns them gray and blends them into the blue (`.logos` in `styles.css`), so any logo on a white or transparent background works. Square marks get `class="logo logo-sq"`. All logos are in `assets/img/parceiros/` except Lemann's, which still loads from fundacaolemann.org.br because their site blocks automated downloads.
+**Partner logos** (Sobre → Parcerias) keep their original colors and sit in a carousel: the ← → arrows move one partner at a time (`.logos` in `styles.css`, "Carousel" in `js/main.js`). Order: DRCLAS, Brazil Caucus, LAPA, Lemann, Estudar, Territorio (MIT). The DRCLAS, Lemann and Territorio logos load from their own websites; the others are in `assets/img/parceiros/`. To add a partner, copy one `<li>`.
+
+**People.** The team (Sobre) and the profiles (Comunidade) come from the 2026–27 team table. To add a photo, replace `<div class="media no-photo" …></div>` with `<div class="media"><img src="assets/img/time/name.jpg" alt="Name" /></div>`.
 
 **+ / ×.** Team areas (Sobre) and agenda rows (Início, Programas) open with the + button. Each button's `aria-controls` must match its panel's `id`.
 
@@ -60,12 +62,12 @@ Edit both. Spots that change each term are marked with `<!-- EDIT -->` (team, me
 
 ## To confirm before publishing
 
-- [ ] Team: the Presidency is from the **Gestão 26–27** posts. The other areas come from **Gestão 25–26** posts. Vinícius Pacífico also appears as co-president in the feed.
+- [ ] Team: names, roles and schools come from the 2026–27 team table. Add photos as they arrive.
 - [ ] `harvard.hbass@gmail.com` (general email) comes from a Harvard listing. `mentoria.hbass@gmail.com` comes from the manual.
 - [ ] Agenda years were inferred from the posts (e.g. Reunião geral 17.10 → 2026, Friendsgiving 27.11 → 2025).
-- [ ] Partner logos: Brazil Caucus and LAPA are cropped from the invitations (low-res). Estudar comes from the foundation's website, and Lemann is still linked from theirs. Save the Lemann logo by hand as `assets/img/parceiros/fundacao-lemann.svg` and update its `src` in `sobre.html`. Ideally, ask the partners for official files.
+- [ ] Partner logos: Brazil Caucus and LAPA are cropped from invitations (low-res; the Caucus keeps its white background). Ask partners for official files. Confirm the DRCLAS and Territorio (MIT) partnerships and their descriptions.
 - [ ] Confirm that Fundação Lemann is a partner, and check the description written for it (Sobre → Parcerias).
-- [ ] Comunidade: only Mariana's profile has real text. Replace the lorem ipsum and set each LinkedIn link (`https://www.linkedin.com/in/username`).
+- [ ] Comunidade: only Mariana's profile has real text. Replace the lorem ipsum. LinkedIn links point to the HBASS page for now; swap in each person's profile.
 - [ ] Home: replace the **X** in "X alunos impactados" with the real number.
 - [ ] Replace the Unsplash stock photos with HBASS event photos as they become available.
 - [ ] Sign-up form: there is no backend, so it opens the visitor's email app. To use a Microsoft/Google Form, replace the form with a link or button to it.
