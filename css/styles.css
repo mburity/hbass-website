@@ -1732,3 +1732,8 @@ fieldset.field {
 .load-more button[hidden] {
   display: none;
 }
+
+/* Comunidade: half the usual top space above the tabs */
+.section-tight-top {
+  padding-top: clamp(32px, 4.5vw, 60px);
+}
