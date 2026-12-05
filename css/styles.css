@@ -1775,3 +1775,78 @@ fieldset.field {
 .foto-preview[hidden] {
   display: none;
 }
+
+/* Page titles: the color bar slides in behind the key word (slow start, fast finish),
+   and the word (or "Harvard" on the home page) leans from upright into italic */
+.hl-slide {
+  --hl-c: var(--azul);
+  background: linear-gradient(var(--hl-c), var(--hl-c)) no-repeat 0 0 / 0% 100%;
+  animation: hl-slide 1.2s cubic-bezier(0.7, 0, 0.84, 0) 0.3s forwards;
+}
+.hl-slide.hl-verde {
+  --hl-c: var(--verde);
+}
+.hl-slide.hl-serio {
+  --hl-c: var(--serio);
+}
+.hl-slide.hl-branco {
+  --hl-c: var(--branco);
+}
+@keyframes hl-slide {
+  to {
+    background-size: 100% 100%;
+  }
+}
+.to-italic {
+  position: relative;
+  display: inline-block;
+}
+.ti-up,
+.ti-it {
+  display: inline-block;
+}
+.ti-up {
+  position: absolute;
+  inset: 0 auto auto 0;
+  font-style: normal;
+  transform-origin: 50% 80%;
+  animation: ti-lean 0.9s ease-in-out 1.4s both;
+}
+.ti-it {
+  animation: ti-show 0.9s ease-in-out 1.4s both;
+}
+@keyframes ti-lean {
+  0% {
+    transform: skewX(0deg);
+    opacity: 1;
+  }
+  70% {
+    transform: skewX(-11deg);
+    opacity: 1;
+  }
+  100% {
+    transform: skewX(-11deg);
+    opacity: 0;
+  }
+}
+@keyframes ti-show {
+  0%,
+  65% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hl-slide {
+    animation: none;
+    background-size: 100% 100%;
+  }
+  .ti-up {
+    display: none;
+  }
+  .ti-it {
+    animation: none;
+  }
+}
