@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-lang="pt" data-title-pt="Participe · HBASS" data-title-en="Join · HBASS">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Participe · HBASS</title>
+    <meta name="description" content="Faça parte da HBASS: participe da comunidade, seja mentor(a) ou proponha uma parceria." />
+    <link rel="icon" href="assets/simbolo.svg" type="image/svg+xml" />
+    <script>try{if(localStorage.getItem("hbass-lang")==="en"){document.documentElement.dataset.lang="en";document.documentElement.lang="en";}}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main"><span class="pt">Pular para o conteúdo</span><span class="en">Skip to content</span></a>
+
+    <header class="site-header">
+      <nav class="container nav" aria-label="Menu">
+        <a class="brand" href="index.html"><img src="assets/hbass-mark.png" alt="HBASS" width="93" height="30" /></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">MENU</button>
+        <div class="nav-menu" id="nav-menu">
+          <ul class="nav-links">
+            <li><a href="index.html"><span class="pt">Início</span><span class="en">Home</span></a></li>
+            <li><a href="sobre.html"><span class="pt">Sobre</span><span class="en">About</span></a></li>
+            <li><a href="comunidade.html"><span class="pt">Comunidade</span><span class="en">Community</span></a></li>
+            <li><a href="programas.html"><span class="pt">Programas</span><span class="en">Programs</span></a></li>
+            <li><a href="participe.html" aria-current="page"><span class="pt">Participe</span><span class="en">Join</span></a></li>
+          </ul>
+          <button class="lang-toggle" type="button" lang="en" aria-label="Switch to English">EN</button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="page-hero on-serio">
+        <div class="container split">
+          <div>
+            <span class="label"><span class="pt">Participe</span><span class="en">Join</span></span>
+            <h1 class="pt">Faça parte da <span class="hl hl-azul"><em>comunidade</em></span></h1>
+            <h1 class="en">Be part of the <span class="hl hl-azul"><em>community</em></span></h1>
+            <p class="lead pt">Para estudantes, pesquisadores, profissionais e ex-alunos brasileiros em Harvard, e para quem quer chegar lá.</p>
+            <p class="lead en">For Brazilian students, researchers, professionals and alumni at Harvard, and for those who want to get here.</p>
+          </div>
+          <div class="media"><img src="assets/img/fotos/estudantes.jpg" alt="" /></div>
+        </div>
+      </section>
+
+      <!-- Ways in -->
+      <section class="section">
+        <div class="container">
+          <div class="cols cols-3">
+            <div class="cell">
+              <div class="media ratio-43"><img src="assets/img/stock/amigos.jpg" alt="" loading="lazy" /></div>
+              <span class="figure">01</span>
+              <h3><span class="pt">Comunidade</span><span class="en">Community</span></h3>
+              <p class="pt">Receba convites para eventos e conheça brasileiros de todas as escolas de Harvard.</p>
+              <p class="en">Get event invitations and meet Brazilians from every Harvard school.</p>
+            </div>
+            <div class="cell">
+              <div class="media ratio-43"><img src="assets/img/fotos/biblioteca.jpg" alt="" loading="lazy" /></div>
+              <span class="figure">02</span>
+              <h3><span class="pt">Mentoria</span><span class="en">Mentorship</span></h3>
+              <p class="pt">Seja mentor(a) de um candidato brasileiro, ou acompanhe as inscrições para ser mentorado.</p>
+              <p class="en">Mentor a Brazilian applicant, or follow the application calendar to become a mentee.</p>
+            </div>
+            <div class="cell">
+              <div class="media ratio-43"><img src="assets/img/stock/evento-parceiros.jpg" alt="" loading="lazy" /></div>
+              <span class="figure">03</span>
+              <h3><span class="pt">Parcerias</span><span class="en">Partnerships</span></h3>
+              <p class="pt">Organizações, grupos de Harvard e ex-alunos podem co-organizar eventos e apoiar nossos programas.</p>
+              <p class="en">Organizations, Harvard groups and alumni can co-host events and support our programs.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form + contact -->
+      <section class="section on-verde" id="formulario">
+        <div class="container cols cols-2" style="gap: 64px; align-items: start">
+          <div>
+            <h2 class="pt">Cadastro</h2>
+            <h2 class="en">Sign up</h2>
+            <p class="pt">Preencha e o seu app de email abre com tudo pronto para enviar.</p>
+            <p class="en">Fill this in and your email app opens with everything ready to send.</p>
+
+            <!-- EDIT: data-email is where sign-ups go. To use a Google/Microsoft Form instead, see README.md -->
+            <form class="form" id="form-participe" data-email="harvard.hbass@gmail.com">
+              <div class="form-row">
+                <div class="field">
+                  <label for="nome"><span class="pt">Nome</span><span class="en">Name</span></label>
+                  <input id="nome" name="nome" type="text" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="escola"><span class="pt">Escola</span><span class="en">School</span></label>
+                  <select id="escola" name="escola" required>
+                    <option value="">—</option>
+                    <option>Harvard College</option>
+                    <option>Harvard Kennedy School</option>
+                    <option>Harvard Business School</option>
+                    <option>Graduate School of Design</option>
+                    <option>Harvard Law School</option>
+                    <option>Harvard Medical School</option>
+                    <option>Harvard Chan School of Public Health</option>
+                    <option>Harvard Graduate School of Education</option>
+                    <option>Harvard Griffin GSAS</option>
+                    <option>SEAS</option>
+                    <option>Harvard Divinity School</option>
+                    <option>Harvard Dental School</option>
+                    <option>Harvard Extension School</option>
+                    <option>Fellows / Advanced Leadership Initiative</option>
+                    <option value="Outro / candidato(a)">Outro / candidato(a) · Other / applicant</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="programa"><span class="pt">Programa e ano</span><span class="en">Program and year</span></label>
+                  <input id="programa" name="programa" type="text" data-pt-placeholder="ex.: MDes, 2027" data-en-placeholder="e.g. MDes, 2027" placeholder="ex.: MDes, 2027" />
+                </div>
+              </div>
+              <fieldset class="field">
+                <legend><span class="pt">Tenho interesse em</span><span class="en">I'm interested in</span></legend>
+                <div class="checks">
+                  <label><input type="checkbox" name="interesses" value="Eventos" checked /> <span class="pt">Eventos</span><span class="en">Events</span></label>
+                  <label><input type="checkbox" name="interesses" value="Ser mentor(a)" /> <span class="pt">Ser mentor(a)</span><span class="en">Mentoring</span></label>
+                  <label><input type="checkbox" name="interesses" value="Time HBASS" /> <span class="pt">Entrar no time</span><span class="en">Joining the team</span></label>
+                  <label><input type="checkbox" name="interesses" value="Parceria" /> <span class="pt">Parceria</span><span class="en">Partnership</span></label>
+                </div>
+              </fieldset>
+              <div class="field">
+                <label for="mensagem"><span class="pt">Mensagem (opcional)</span><span class="en">Message (optional)</span></label>
+                <textarea id="mensagem" name="mensagem"></textarea>
+              </div>
+              <div><button class="btn btn-serio" type="submit"><span class="pt">Enviar →</span><span class="en">Send →</span></button></div>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div id="contato">
+            <h2 class="pt">Contato</h2>
+            <h2 class="en">Contact</h2>
+            <ul class="contact">
+              <li><small>Instagram</small><a href="https://www.instagram.com/harvardbrazil/" target="_blank" rel="noopener">@harvardbrazil</a></li>
+              <li><small>LinkedIn</small><a href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">Harvard Brazilian Association</a></li>
+              <li><small><span class="pt">Email geral</span><span class="en">General email</span></small><a href="mailto:harvard.hbass@gmail.com">harvard.hbass@gmail.com</a></li>
+              <li><small><span class="pt">Mentoria</span><span class="en">Mentorship</span></small><a href="mailto:mentoria.hbass@gmail.com">mentoria.hbass@gmail.com</a></li>
+              <li><small><span class="pt">Onde</span><span class="en">Where</span></small>Cambridge, Massachusetts</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section">
+        <div class="container">
+          <h2 class="pt">Perguntas <em>frequentes</em></h2>
+          <h2 class="en">Frequently asked <em>questions</em></h2>
+          <div class="faq" style="margin-top: 40px">
+            <details>
+              <summary><span class="pt">A mentoria é paga?</span><span class="en">Does the mentorship cost anything?</span></summary>
+              <p class="pt">Não. O programa de mentoria da HBASS é 100% gratuito.</p>
+              <p class="en">No. The HBASS mentorship program is 100% free.</p>
+            </details>
+            <details>
+              <summary><span class="pt">A mentoria garante minha admissão?</span><span class="en">Does mentorship guarantee admission?</span></summary>
+              <p class="pt">Não. A mentoria orienta o processo, mas não escreve sua candidatura e não substitui o seu esforço.</p>
+              <p class="en">No. Mentors guide the process, but they don't write your application or replace your own effort.</p>
+            </details>
+            <details>
+              <summary><span class="pt">Quando abrem as inscrições?</span><span class="en">When do applications open?</span></summary>
+              <p class="pt">As inscrições abrem uma vez por ciclo e são anunciadas no Instagram @harvardbrazil. Em 2026, foram até 30 de março.</p>
+              <p class="en">Applications open once per cycle and are announced on Instagram @harvardbrazil. In 2026 they closed on March 30.</p>
+            </details>
+            <details>
+              <summary><span class="pt">Sou pesquisador(a) ou fellow. Posso participar?</span><span class="en">I'm a researcher or fellow. Can I take part?</span></summary>
+              <p class="pt">Sim. O "S" de scholars é para você: a HBASS reúne estudantes, pesquisadores e profissionais.</p>
+              <p class="en">Yes. The "S" for scholars is for you: HBASS brings together students, researchers and professionals.</p>
+            </details>
+            <details>
+              <summary><span class="pt">Como entro para o time?</span><span class="en">How do I join the team?</span></summary>
+              <p class="pt">O time é renovado a cada gestão. Marque "Entrar no time" no cadastro e avisaremos quando abrir a seleção.</p>
+              <p class="en">The team is renewed every term. Tick "Joining the team" in the form and we'll let you know when selection opens.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div><img class="footer-logo" src="assets/hbass-logo.png" alt="HBASS — Harvard Brazilian Association of Students & Scholars" width="240" height="109" /></div>
+          <div>
+            <h4>Menu</h4>
+            <ul>
+              <li><a href="index.html"><span class="pt">Início</span><span class="en">Home</span></a></li>
+              <li><a href="sobre.html"><span class="pt">Sobre</span><span class="en">About</span></a></li>
+            <li><a href="comunidade.html"><span class="pt">Comunidade</span><span class="en">Community</span></a></li>
+              <li><a href="programas.html"><span class="pt">Programas</span><span class="en">Programs</span></a></li>
+              <li><a href="participe.html"><span class="pt">Participe</span><span class="en">Join</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <h4><span class="pt">Contato</span><span class="en">Contact</span></h4>
+            <ul>
+              <li><a href="https://www.instagram.com/harvardbrazil/" target="_blank" rel="noopener">Instagram @harvardbrazil</a></li>
+              <li><a href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="mailto:harvard.hbass@gmail.com">harvard.hbass@gmail.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> HBASS · Cambridge, MA</span>
+          <span><span class="pt">Organização estudantil. Este não é um site oficial da Universidade de Harvard.</span><span class="en">A student organization. This is not an official Harvard University website.</span></span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

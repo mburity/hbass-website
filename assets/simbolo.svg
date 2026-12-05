@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 48" role="img" aria-label="HBASS">
+  <rect width="80" height="48" fill="#003300"/>
+  <rect x="7" y="9" width="66" height="30" rx="15" fill="#ccff00"/>
+  <circle cx="40" cy="24" r="11" fill="#00ccff"/>
+</svg>

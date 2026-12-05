@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-lang="pt" data-title-pt="HBASS · Associação de Brasileiros em Harvard" data-title-en="HBASS · Harvard Brazilian Association of Students & Scholars">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HBASS · Associação de Brasileiros em Harvard</title>
+    <meta name="description" content="HBASS: a associação de estudantes, pesquisadores e profissionais brasileiros em Harvard." />
+    <link rel="icon" href="assets/simbolo.svg" type="image/svg+xml" />
+    <script>try{if(localStorage.getItem("hbass-lang")==="en"){document.documentElement.dataset.lang="en";document.documentElement.lang="en";}}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main"><span class="pt">Pular para o conteúdo</span><span class="en">Skip to content</span></a>
+
+    <header class="site-header">
+      <nav class="container nav" aria-label="Menu">
+        <a class="brand" href="index.html"><img src="assets/hbass-mark.png" alt="HBASS" width="93" height="30" /></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">MENU</button>
+        <div class="nav-menu" id="nav-menu">
+          <ul class="nav-links">
+            <li><a href="index.html" aria-current="page"><span class="pt">Início</span><span class="en">Home</span></a></li>
+            <li><a href="sobre.html"><span class="pt">Sobre</span><span class="en">About</span></a></li>
+            <li><a href="comunidade.html"><span class="pt">Comunidade</span><span class="en">Community</span></a></li>
+            <li><a href="programas.html"><span class="pt">Programas</span><span class="en">Programs</span></a></li>
+            <li><a href="participe.html"><span class="pt">Participe</span><span class="en">Join</span></a></li>
+          </ul>
+          <button class="lang-toggle" type="button" lang="en" aria-label="Switch to English">EN</button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ===== Hero slideshow =====
+           EDIT: add/replace slides. Stock photos (Unsplash, in assets/img/stock/) stand in until HBASS has its own landscape event photos. -->
+      <section class="hero-slides" aria-label="HBASS">
+        <div class="slides">
+          <!-- campus -->
+          <figure class="slide is-active"><img src="assets/img/stock/slide-campus.jpg" alt="" /></figure>
+          <!-- formal party -->
+          <figure class="slide"><img src="assets/img/stock/slide-festa-formal.jpg" alt="" loading="lazy" /></figure>
+          <!-- Harvard Yard chairs -->
+          <figure class="slide"><img src="assets/img/stock/slide-cadeiras-yard.jpg" alt="" loading="lazy" /></figure>
+          <!-- talk / presentation -->
+          <figure class="slide"><img src="assets/img/stock/slide-palestra.jpg" alt="" loading="lazy" /></figure>
+          <!-- campus by the river, winter -->
+          <figure class="slide"><img src="assets/img/stock/slide-campus-inverno.jpg" alt="" loading="lazy" /></figure>
+          <!-- networking / career fair -->
+          <figure class="slide"><img src="assets/img/stock/slide-networking.jpg" alt="" loading="lazy" /></figure>
+          <!-- classes -->
+          <figure class="slide"><img src="assets/img/stock/slide-aula.jpg" alt="" loading="lazy" /></figure>
+        </div>
+
+        <div class="container hero-content">
+          <span class="label">Harvard Brazilian Association of Students &amp; Scholars</span>
+          <h1 class="pt">Associação de <span class="hl hl-azul">brasileiros</span> em <em>Harvard</em></h1>
+          <h1 class="en">The <span class="hl hl-azul">Brazilian</span> community at <em>Harvard</em></h1>
+          <p class="lead pt">Conectamos estudantes, pesquisadores e profissionais brasileiros em Harvard e abrimos caminho para quem ainda vai chegar.</p>
+          <p class="lead en">We connect Brazilian students, researchers and professionals at Harvard, and open the way for those still to come.</p>
+          <div class="actions">
+            <a class="btn btn-verde" href="participe.html"><span class="pt">Participe →</span><span class="en">Join us →</span></a>
+            <a class="btn btn-ghost" href="programas.html#mentoria"><span class="pt">Programa de mentoria</span><span class="en">Mentorship program</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Who we are + numbers (merged) ===== -->
+      <section class="section-sm on-verde">
+        <div class="container intro">
+          <p class="statement pt">Gente de <strong>todas as regiões do Brasil</strong>, no <span class="hl hl-azul">College</span> e em <span class="hl hl-azul">8 escolas</span> de Harvard.</p>
+          <p class="statement en">People from <strong>every region of Brazil</strong>, at the <span class="hl hl-azul">College</span> and <span class="hl hl-azul">8 schools</span> across Harvard.</p>
+          <dl class="stats">
+            <div><dt>1+8</dt><dd><span class="pt">Escolas no time</span><span class="en">Schools on the team</span></dd></div>
+            <div><dt>5</dt><dd><span class="pt">Regiões do Brasil</span><span class="en">Regions of Brazil</span></dd></div>
+            <div><dt>100%</dt><dd><span class="pt">Mentoria gratuita</span><span class="en">Free mentorship</span></dd></div>
+            <!-- EDIT: replace X with the number of students reached -->
+            <div><dt>X</dt><dd><span class="pt">Alunos impactados</span><span class="en">Students reached</span></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ===== Areas, with images ===== -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="pt">Conheça nossas <em>áreas</em></h2>
+            <h2 class="en">Meet our <em>teams</em></h2>
+            <a class="btn btn-line" href="sobre.html#time"><span class="pt">Conheça o time</span><span class="en">Meet the team</span></a>
+          </div>
+          <div class="cols cols-3">
+            <div class="cell">
+              <div class="media ratio-43"><img src="assets/img/fotos/estudantes.jpg" alt="" loading="lazy" /></div>
+              <h3><span class="pt">Mentoria</span><span class="en">Mentorship</span></h3>
+              <p class="pt">Amplia a presença de brasileiros em Harvard, conectando candidatos a alunos e ex-alunos.</p>
+              <p class="en">Grows the Brazilian presence at Harvard by connecting applicants with students and alumni.</p>
+            </div>
+            <div class="cell">
+              <div class="media ratio-43"><img src="assets/img/stock/evento-comunidade.jpg" alt="" loading="lazy" /></div>
+              <h3><span class="pt">Eventos &amp; Comunidade</span><span class="en">Events &amp; Community</span></h3>
+              <p class="pt">Planeja experiências que integram e engajam a comunidade brasileira em Harvard.</p>
+              <p class="en">Plans experiences that bring together and engage the Brazilian community at Harvard.</p>
+            </div>
+            <div class="cell">
+              <div class="media ratio-43"><img src="assets/img/fotos/biblioteca.jpg" alt="" loading="lazy" /></div>
+              <h3><span class="pt">Desenvolvimento</span><span class="en">Development</span></h3>
+              <p class="pt">Promove o crescimento pessoal, acadêmico e profissional da comunidade.</p>
+              <p class="en">Supports the community's personal, academic and professional growth.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Mentorship ===== -->
+      <section class="section on-azul">
+        <div class="container split">
+          <div>
+            <span class="lockup" lang="pt-BR">Programa<br />de <b>mentoria</b><br /><span class="arrow">2026</span></span>
+            <h2 class="pt" style="margin-top: 28px">Vem pra <span class="hl hl-verde">Harvard</span></h2>
+            <h2 class="en" style="margin-top: 28px">Come to <span class="hl hl-verde">Harvard</span></h2>
+            <p class="pt">Um programa <strong>100% gratuito</strong> que conecta estudantes do nosso país a <strong>alunos e ex-alunos de Harvard</strong> para orientação durante a candidatura.</p>
+            <p class="en">A <strong>100% free</strong> program connecting students from Brazil with <strong>Harvard students and alumni</strong> for guidance during the application.</p>
+            <a class="btn btn-serio" href="programas.html#mentoria"><span class="pt">Como funciona →</span><span class="en">How it works →</span></a>
+          </div>
+          <div class="media ratio-43"><img src="assets/img/fotos/predio.jpg" alt="" loading="lazy" /></div>
+        </div>
+      </section>
+
+      <!-- ===== Community: links to comunidade.html ===== -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="pt">A <em>comunidade</em></h2>
+              <h2 class="en">The <em>community</em></h2>
+              <p class="pt" style="margin-top: 16px">Conheça quem faz a HBASS: o que cada um faz, o que estuda e onde encontrar.</p>
+              <p class="en" style="margin-top: 16px">Meet the people of HBASS: what they do, what they study and where to find them.</p>
+            </div>
+            <a class="btn btn-line" href="comunidade.html"><span class="pt">Conheça a comunidade →</span><span class="en">Meet the community →</span></a>
+          </div>
+          <ul class="people-strip">
+            <li><a href="comunidade.html#mariana-ferreira"><div class="media"><img src="assets/img/time/mariana-ferreira-presidencia.jpg" alt="" loading="lazy" /></div><span class="who">Mariana Ferreira</span><span class="school">Harvard Graduate School of Design</span></a></li>
+            <li><a href="comunidade.html#felipe-conceicao"><div class="media"><img src="assets/img/time/felipe-conceicao-presidencia.jpg" alt="" loading="lazy" /></div><span class="who">Felipe Conceição</span><span class="school">Harvard Kennedy School</span></a></li>
+            <li><a href="comunidade.html#joao-lucas-oliveira"><div class="media"><img src="assets/img/time/joao-lucas-oliveira.jpg" alt="" loading="lazy" /></div><span class="who">João Lucas Oliveira</span><span class="school">Harvard College</span></a></li>
+            <li><a href="comunidade.html#guilherme-rosso"><div class="media"><img src="assets/img/time/guilherme-rosso.jpg" alt="" loading="lazy" /></div><span class="who">Guilherme Rosso</span><span class="school">Harvard Kennedy School</span></a></li>
+            <li><a href="comunidade.html#lucas-funaro"><div class="media"><img src="assets/img/time/lucas-funaro.jpg" alt="" loading="lazy" /></div><span class="who">Lucas Funaro</span><span class="school">Harvard Griffin GSAS</span></a></li>
+            <li><a href="comunidade.html#maria-vittoria-voltarelli"><div class="media"><img src="assets/img/time/maria-vittoria-voltarelli.jpg" alt="" loading="lazy" /></div><span class="who">Maria Vittoria Voltarelli</span><span class="school">Harvard Law School</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== Agenda ===== -->
+      <section class="section on-serio">
+        <div class="container">
+          <div class="section-head">
+            <h2>Agenda</h2>
+            <a class="btn btn-line" href="programas.html#agenda"><span class="pt">Ver tudo</span><span class="en">See all</span></a>
+          </div>
+          <ul class="rows">
+            <li class="row acc">
+              <span class="when">25.10.2026</span>
+              <span class="what"><span class="pt">Apuração: Eleições 2026, 2º turno</span><span class="en">Election night: Brazil 2026 runoff</span></span>
+              <span class="where"><span class="pt">Com o HKS Brazil Caucus · 4:30 PM</span><span class="en">With the HKS Brazil Caucus · 4:30 PM</span></span>
+              <button class="acc-toggle" type="button" aria-expanded="false" aria-controls="h-ev-1" data-pt-open="Ver detalhes" data-pt-close="Fechar" data-en-open="See details" data-en-close="Close"></button>
+              <div class="acc-panel" id="h-ev-1"><div><div class="acc-inner event-detail">
+                <div class="media"><img src="assets/img/eventos/eleicoes-2026.jpg" alt="Post: Apuração Eleições 2026" loading="lazy" /></div>
+                <div>
+                  <p class="pt">Acompanhamos juntos a apuração do 2º turno das eleições brasileiras, em parceria com o HKS Brazil Caucus. Domingo, 25 de outubro, às 4:30 PM.</p>
+                  <p class="en">We followed the results of Brazil's presidential runoff together, with the HKS Brazil Caucus. Sunday, October 25, 4:30 PM.</p>
+                </div>
+              </div></div></div>
+            </li>
+            <li class="row acc">
+              <span class="when">17.10.2026</span>
+              <span class="what"><span class="pt">Reunião geral</span><span class="en">General meeting</span></span>
+              <span class="where">42 Kirkland · 9:30 AM</span>
+              <button class="acc-toggle" type="button" aria-expanded="false" aria-controls="h-ev-2" data-pt-open="Ver detalhes" data-pt-close="Fechar" data-en-open="See details" data-en-close="Close"></button>
+              <div class="acc-panel" id="h-ev-2"><div><div class="acc-inner event-detail">
+                <div class="media"><img src="assets/img/eventos/reuniao-geral-2026.jpg" alt="Post: Reunião geral" loading="lazy" /></div>
+                <div>
+                  <p class="pt">Reunião geral da gestão 26–27, em 42 Kirkland Street.</p>
+                  <p class="en">General meeting of the 2026–27 board, at 42 Kirkland Street.</p>
+                </div>
+              </div></div></div>
+            </li>
+            <li class="row acc">
+              <span class="when">27.11.2025</span>
+              <span class="what">Friendsgiving</span>
+              <span class="where"><span class="pt">Comunidade brasileira em Harvard</span><span class="en">Brazilian community at Harvard</span></span>
+              <button class="acc-toggle" type="button" aria-expanded="false" aria-controls="h-ev-3" data-pt-open="Ver detalhes" data-pt-close="Fechar" data-en-open="See details" data-en-close="Close"></button>
+              <div class="acc-panel" id="h-ev-3"><div><div class="acc-inner event-detail">
+                <div class="media"><img src="assets/img/eventos/friendsgiving-2025.jpg" alt="Post: Friendsgiving, save the date" loading="lazy" /></div>
+                <div>
+                  <p class="pt">Save the date: o Friendsgiving da comunidade brasileira em Harvard, para celebrar juntos o Thanksgiving.</p>
+                  <p class="en">Save the date: the Brazilian community's Friendsgiving at Harvard, to celebrate Thanksgiving together.</p>
+                </div>
+              </div></div></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div><img class="footer-logo" src="assets/hbass-logo.png" alt="HBASS — Harvard Brazilian Association of Students & Scholars" width="240" height="109" /></div>
+          <div>
+            <h4>Menu</h4>
+            <ul>
+              <li><a href="index.html"><span class="pt">Início</span><span class="en">Home</span></a></li>
+              <li><a href="sobre.html"><span class="pt">Sobre</span><span class="en">About</span></a></li>
+            <li><a href="comunidade.html"><span class="pt">Comunidade</span><span class="en">Community</span></a></li>
+              <li><a href="programas.html"><span class="pt">Programas</span><span class="en">Programs</span></a></li>
+              <li><a href="participe.html"><span class="pt">Participe</span><span class="en">Join</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <h4><span class="pt">Contato</span><span class="en">Contact</span></h4>
+            <ul>
+              <li><a href="https://www.instagram.com/harvardbrazil/" target="_blank" rel="noopener">Instagram @harvardbrazil</a></li>
+              <li><a href="https://www.linkedin.com/company/harvardbrazilian" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="mailto:harvard.hbass@gmail.com">harvard.hbass@gmail.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> HBASS · Cambridge, MA</span>
+          <span><span class="pt">Organização estudantil. Este não é um site oficial da Universidade de Harvard.</span><span class="en">A student organization. This is not an official Harvard University website.</span></span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

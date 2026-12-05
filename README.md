@@ -1,0 +1,71 @@
+# HBASS Website
+
+Site da **HBASS (Harvard Brazilian Association of Students & Scholars)**.
+It is plain HTML, CSS and JavaScript, with no build step. Portuguese is the default; the **EN** button in the menu switches to English, and the choice is remembered.
+
+## Pages
+
+| File             | Page                                                         |
+| ---------------- | ------------------------------------------------------------ |
+| `index.html`     | Início: hero, team statement, numbers, areas, mentoria, agenda |
+| `sobre.html`     | Sobre: what we do, areas & team, partner organizations       |
+| `comunidade.html` | Comunidade: one profile per person (photo, what they do, what they study, LinkedIn) |
+| `programas.html` | Programas: mentorship (what, who, timeline), mentors call, Brasil em Harvard, full agenda |
+| `participe.html` | Participe: ways to join, sign-up form, contacts, FAQ         |
+
+## Visual identity (from "HBASS 26 · Manual de ID e Modelos")
+
+- **Colors:** only the four official ones (`css/styles.css`, top): azul céu `#00ccff`, verde alegrou `#ccff00`, verde sério `#003300`, white `#ffffff`. No black.
+- **Type:** IBM Plex Mono, **Medium (500)** and **Bold (700)** only, italic allowed. No Regular or Extralight, no underline, no strikethrough. Links use a highlight bar instead of an underline.
+- **Highlight blocks** (`.hl-azul`, `.hl-verde`) behind key words, as in the posts.
+- **Logo:** `assets/hbass-mark.png` (header) and `assets/hbass-logo.png` (footer), extracted from the posts PDF. It is never placed on dark green, per the manual. A vector (SVG) logo from the Communications team would be sharper.
+- **Symbol:** `assets/simbolo.svg` (the small flag mark), also used as the favicon.
+
+## Images
+
+```
+assets/img/fotos/      campus photos cropped from the Instagram posts (no post text)
+assets/img/time/       team portraits (the "Conheça nosso time" posts)
+assets/img/eventos/    event posts shown when an agenda row is opened
+assets/img/parceiros/  partner logos (cropped from invitations; low-res)
+```
+
+**Stock photos.** Wherever HBASS has no photo of its own yet, the site shows a free [Unsplash](https://unsplash.com/license) photo saved in `assets/img/stock/`. Files named `slide-*` are the slideshow (campus, formal party, talks, networking, classes). The others appear in cells, gallery tiles and agenda rows. Every spot always has a photo, never an empty frame. To swap one for a real HBASS photo, change its `src`:
+
+```html
+<img src="assets/img/fotos/new-photo.jpg" alt="" />
+```
+
+**Slideshow.** Each `<figure class="slide">` in `index.html` is one slide. Slides change on their own every 5 seconds, with no controls. Use wide (landscape) photos at least 1920 px wide. The text sits on the left, so keep the subject on the right.
+
+**Partner logos** (Sobre → Parcerias) sit directly on the blue, with no boxes. CSS turns them gray and blends them into the blue (`.logos` in `styles.css`), so any logo on a white or transparent background works. Square marks get `class="logo logo-sq"`. All logos are in `assets/img/parceiros/` except Lemann's, which still loads from fundacaolemann.org.br because their site blocks automated downloads.
+
+**+ / ×.** Team areas (Sobre) and agenda rows (Início, Programas) open with the + button. Each button's `aria-controls` must match its panel's `id`.
+
+## Editing text (PT + EN)
+
+Every piece of text exists twice:
+
+```html
+<span class="pt">Programas</span><span class="en">Programs</span>
+```
+
+Edit both. Spots that change each term are marked with `<!-- EDIT -->` (team, mentorship dates, agenda).
+
+## Open in VS Code
+
+1. Open the `HBASS Website` folder (or `HBASS Website.code-workspace`).
+2. Install the recommended **Live Server** extension.
+3. Right-click `index.html` → **Open with Live Server**.
+
+## To confirm before publishing
+
+- [ ] Team: the Presidency is from the **Gestão 26–27** posts. The other areas come from **Gestão 25–26** posts. Vinícius Pacífico also appears as co-president in the feed.
+- [ ] `harvard.hbass@gmail.com` (general email) comes from a Harvard listing. `mentoria.hbass@gmail.com` comes from the manual.
+- [ ] Agenda years were inferred from the posts (e.g. Reunião geral 17.10 → 2026, Friendsgiving 27.11 → 2025).
+- [ ] Partner logos: Brazil Caucus and LAPA are cropped from the invitations (low-res). Estudar comes from the foundation's website, and Lemann is still linked from theirs. Save the Lemann logo by hand as `assets/img/parceiros/fundacao-lemann.svg` and update its `src` in `sobre.html`. Ideally, ask the partners for official files.
+- [ ] Confirm that Fundação Lemann is a partner, and check the description written for it (Sobre → Parcerias).
+- [ ] Comunidade: only Mariana's profile has real text. Replace the lorem ipsum and set each LinkedIn link (`https://www.linkedin.com/in/username`).
+- [ ] Home: replace the **X** in "X alunos impactados" with the real number.
+- [ ] Replace the Unsplash stock photos with HBASS event photos as they become available.
+- [ ] Sign-up form: there is no backend, so it opens the visitor's email app. To use a Microsoft/Google Form, replace the form with a link or button to it.
