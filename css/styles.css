@@ -1800,7 +1800,9 @@ fieldset.field {
 .to-italic {
   display: inline-block;
   font-style: normal;
-  transform-origin: 50% 100%;
+  /* pivot at the middle of the capitals: the top leans right as much as the base leans left,
+     so the word stays centred in its colour box */
+  transform-origin: 50% 52%;
   animation: lean 0.9s cubic-bezier(0.65, 0, 0.35, 1) 1.4s both;
 }
 @keyframes lean {
@@ -1819,5 +1821,24 @@ fieldset.field {
   .to-italic {
     animation: none;
     transform: skewX(-12deg);
+  }
+}
+
+/* Clickable email on a blue section (Programas → Brasil em Harvard): thin light-green underline;
+   on hover/focus a light-green bar slides in from the left, slow then fast */
+.link-bar {
+  padding: 0 0.12em;
+  background:
+    linear-gradient(var(--verde), var(--verde)) no-repeat 0 0 / 0% 100%,
+    linear-gradient(var(--verde), var(--verde)) no-repeat 0 100% / 100% 0.18em;
+  transition: background-size 0.6s cubic-bezier(0.7, 0, 0.84, 0);
+}
+.link-bar:hover,
+.link-bar:focus-visible {
+  background-size: 100% 100%, 100% 0.18em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-bar {
+    transition: none;
   }
 }
