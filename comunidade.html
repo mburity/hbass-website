@@ -53,7 +53,7 @@
 
       <section class="section section-tight">
         <div class="container">
-          <!-- EDIT: one <li class="profile" data-role="…" data-school="college" data-role="undergrad"> per person (slugs: see the filter chips below): any Brazilian at Harvard, not only HBASS members. Replace the lorem ipsum. LinkedIn links point to the HBASS page for now;
+          <!-- EDIT: one <li class="profile" id="…" data-school="…" data-role="…"> per person (slugs: see the filter chips below): any Brazilian at Harvard, not only HBASS members. Replace the lorem ipsum. LinkedIn links point to the HBASS page for now;
                swap in each person's profile (https://www.linkedin.com/in/username). Keep the id: the home page links to it. -->
           <div class="tabs" role="tablist" aria-label="Comunidade">
             <button class="tab" type="button" role="tab" id="tab-atuais" aria-controls="atuais" aria-selected="true"><span class="pt">Atualmente</span><span class="en">Current</span> <span class="tab-count">17</span></button>
@@ -77,8 +77,8 @@
               <button class="chip" type="button" data-group="school" data-filter="hms" aria-pressed="false" title="Harvard Medical School">HMS</button>
             </div>
             <div class="filter-row" role="group" aria-labelledby="filtro-vinculo">
-              <span class="filters-label" id="filtro-vinculo"><span class="pt">Vínculo</span><span class="en">Role</span></span>
-              <button class="chip" type="button" data-group="role" data-filter="" aria-pressed="true"><span class="pt">Todas</span><span class="en">All</span></button>
+              <span class="filters-label" id="filtro-vinculo"><span class="pt">Programa</span><span class="en">Program</span></span>
+              <button class="chip" type="button" data-group="role" data-filter="" aria-pressed="true"><span class="pt">Todos</span><span class="en">All</span></button>
               <button class="chip" type="button" data-group="role" data-filter="undergrad" aria-pressed="false"><span class="pt">Graduação</span><span class="en">Undergrad</span></button>
               <button class="chip" type="button" data-group="role" data-filter="graduate" aria-pressed="false"><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></button>
               <button class="chip" type="button" data-group="role" data-filter="researcher" aria-pressed="false"><span class="pt">Pesquisador(a)</span><span class="en">Researcher</span></button>
@@ -90,13 +90,13 @@
             <p class="tab-intro pt">Quem está em Harvard agora.</p>
             <p class="tab-intro en">Who is at Harvard right now.</p>
           <ul class="profiles" id="atuais-lista">
-            <li class="profile" id="mariana-ferreira">
+            <li class="profile" id="mariana-ferreira" data-school="gsd" data-role="graduate">
               <div class="media"><img src="assets/img/comunidade/mariana-ferreira.jpg" alt="Mariana Ferreira" loading="lazy" /></div>
               <h3><span class="name">Mariana Ferreira</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Co-presidente da HBASS</span><span class="en">HBASS co-president</span></dd></div>
-                <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Master in Design Studies · Harvard Graduate School of Design</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Graduação</span><span class="en">Undergrad</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Co-presidente da HBASS</span><span class="en">HBASS co-president</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Graduate School of Design</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd>Master in Design Studies</dd></div>
               </dl>
               <p class="pt">Mariana é co-presidente da HBASS na gestão 26–27, ao lado de Felipe Conceição. Estuda no Master in Design Studies da Harvard Graduate School of Design.</p>
               <p class="en">Mariana is HBASS co-president for the 2026–27 term, alongside Felipe Conceição. She is in the Master in Design Studies program at the Harvard Graduate School of Design.</p>
@@ -106,9 +106,9 @@
               <div class="media"><img src="assets/img/comunidade/felipe-conceicao.jpg" alt="Felipe Conceição" loading="lazy" /></div>
               <h3><span class="name">Felipe Conceição</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Master in Public Administration · Harvard Kennedy School</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Kennedy School</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd>Master in Public Administration</dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -118,9 +118,9 @@
               <div class="media"><img src="assets/img/comunidade/gabriel-caser.jpg" alt="Gabriel Caser" loading="lazy" /></div>
               <h3><span class="name">Gabriel Caser</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Kennedy School</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Kennedy School</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -130,9 +130,9 @@
               <div class="media"><img src="assets/img/comunidade/vinicius-pacifico.jpg" alt="Vinícius Pacífico" loading="lazy" /></div>
               <h3><span class="name">Vinícius Pacífico</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Kennedy School</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Kennedy School</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -142,9 +142,9 @@
               <div class="media no-photo" role="img" aria-label="Rodrigo Gameiro"></div>
               <h3><span class="name">Rodrigo Gameiro</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Medical School</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Medical School</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -154,9 +154,9 @@
               <div class="media"><img src="assets/img/comunidade/fernanda-mariano.jpg" alt="Fernanda Mariano" loading="lazy" /></div>
               <h3><span class="name">Fernanda Mariano</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Business School</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Business School</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -166,9 +166,9 @@
               <div class="media"><img src="assets/img/comunidade/gopala-miron.jpg" alt="Gopala Miron" loading="lazy" /></div>
               <h3><span class="name">Gopala Miron</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Kennedy School</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Kennedy School</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -178,9 +178,9 @@
               <div class="media"><img src="assets/img/comunidade/mariana-chaves.jpg" alt="Mariana Chaves" loading="lazy" /></div>
               <h3><span class="name">Mariana Chaves</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard College</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Graduação</span><span class="en">Undergrad</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard College</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd><span class="pt">Graduação</span><span class="en">Undergrad</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -190,9 +190,9 @@
               <div class="media"><img src="assets/img/comunidade/matheus-burity.jpg" alt="Matheus Burity" loading="lazy" /></div>
               <h3><span class="name">Matheus Burity</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Graduate School of Design</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Graduate School of Design</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -202,9 +202,9 @@
               <div class="media"><img src="assets/img/comunidade/michelle-baruhm.jpg" alt="Michelle Baruhm" loading="lazy" /></div>
               <h3><span class="name">Michelle Baruhm</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Law School</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Law School</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -214,9 +214,9 @@
               <div class="media"><img src="assets/img/comunidade/joao-lucas-oliveira.jpg" alt="João Lucas Oliveira" loading="lazy" /></div>
               <h3><span class="name">João Lucas Oliveira</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard College</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Graduação</span><span class="en">Undergrad</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard College</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd><span class="pt">Graduação</span><span class="en">Undergrad</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -226,9 +226,9 @@
               <div class="media"><img src="assets/img/comunidade/bianca-lopes.jpg" alt="Bianca Lopes" loading="lazy" /></div>
               <h3><span class="name">Bianca Lopes</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard T.H. Chan School of Public Health</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard T.H. Chan School of Public Health</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -238,9 +238,9 @@
               <div class="media"><img src="assets/img/comunidade/clara-marques.jpg" alt="Clara Marques" loading="lazy" /></div>
               <h3><span class="name">Clara Marques</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Kennedy School</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Kennedy School</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -250,9 +250,9 @@
               <div class="media no-photo" role="img" aria-label="Lucas Moreno"></div>
               <h3><span class="name">Lucas Moreno</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard College</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Graduação</span><span class="en">Undergrad</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard College</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd><span class="pt">Graduação</span><span class="en">Undergrad</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -262,9 +262,9 @@
               <div class="media"><img src="assets/img/comunidade/luiza-louback.jpg" alt="Luiza Louback" loading="lazy" /></div>
               <h3><span class="name">Luiza Louback</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Griffin GSAS</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Griffin GSAS</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -274,9 +274,9 @@
               <div class="media"><img src="assets/img/comunidade/ana-beatriz-lima.jpg" alt="Ana Beatriz Lima" loading="lazy" /></div>
               <h3><span class="name">Ana Beatriz Lima</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Graduate School of Design</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Graduate School of Design</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -286,9 +286,9 @@
               <div class="media"><img src="assets/img/comunidade/lucas-ono.jpg" alt="Lucas Ono" loading="lazy" /></div>
               <h3><span class="name">Lucas Ono</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estuda</span><span class="en">Studies</span></dt><dd>Harvard Medical School</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Medical School</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -308,9 +308,9 @@
               <div class="media no-photo" role="img" aria-label="Nome Sobrenome"></div>
               <h3><span class="name">Nome Sobrenome</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estudou</span><span class="en">Studied</span></dt><dd>Master in Public Administration · Harvard Kennedy School · 20XX</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Kennedy School</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd>Master in Public Administration · 20XX</dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -320,9 +320,9 @@
               <div class="media no-photo" role="img" aria-label="Nome Sobrenome"></div>
               <h3><span class="name">Nome Sobrenome</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estudou</span><span class="en">Studied</span></dt><dd>MBA · Harvard Business School · 20XX</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Business School</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd>MBA · 20XX</dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -332,9 +332,9 @@
               <div class="media no-photo" role="img" aria-label="Nome Sobrenome"></div>
               <h3><span class="name">Nome Sobrenome</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estudou</span><span class="en">Studied</span></dt><dd>LL.M. · Harvard Law School · 20XX</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Law School</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd>LL.M. · 20XX</dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -344,9 +344,9 @@
               <div class="media no-photo" role="img" aria-label="Nome Sobrenome"></div>
               <h3><span class="name">Nome Sobrenome</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estudou</span><span class="en">Studied</span></dt><dd>Master in Urban Planning · Harvard Graduate School of Design · 20XX</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Graduate School of Design</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd>Master in Urban Planning · 20XX</dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -356,9 +356,9 @@
               <div class="media no-photo" role="img" aria-label="Nome Sobrenome"></div>
               <h3><span class="name">Nome Sobrenome</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estudou</span><span class="en">Studied</span></dt><dd>Master of Education · Harvard Graduate School of Education · 20XX</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Graduate School of Education</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd>Master of Education · 20XX</dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -368,9 +368,9 @@
               <div class="media no-photo" role="img" aria-label="Nome Sobrenome"></div>
               <h3><span class="name">Nome Sobrenome</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estudou</span><span class="en">Studied</span></dt><dd>Master of Public Health · Harvard T.H. Chan School of Public Health · 20XX</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard T.H. Chan School of Public Health</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd>Master of Public Health · 20XX</dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -380,9 +380,9 @@
               <div class="media no-photo" role="img" aria-label="Nome Sobrenome"></div>
               <h3><span class="name">Nome Sobrenome</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estudou</span><span class="en">Studied</span></dt><dd>A.B. · Harvard College · 20XX</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Graduação</span><span class="en">Undergrad</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard College</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd>A.B. · 20XX</dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -392,9 +392,9 @@
               <div class="media no-photo" role="img" aria-label="Nome Sobrenome"></div>
               <h3><span class="name">Nome Sobrenome</span></h3>
               <dl class="profile-facts">
-                <div><dt><span class="pt">Faz</span><span class="en">Does</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
-                <div><dt><span class="pt">Estudou</span><span class="en">Studied</span></dt><dd>PhD · Harvard Griffin GSAS · 20XX</dd></div>
-                <div><dt><span class="pt">Vínculo</span><span class="en">Role</span></dt><dd><span class="pt">Pós-graduação</span><span class="en">Graduate student</span></dd></div>
+                <div><dt><span class="pt">Atuação</span><span class="en">Work</span></dt><dd><span class="pt">Lorem ipsum dolor sit amet</span><span class="en">Lorem ipsum dolor sit amet</span></dd></div>
+                <div><dt><span class="pt">Escola</span><span class="en">School</span></dt><dd>Harvard Griffin GSAS</dd></div>
+                <div><dt><span class="pt">Programa</span><span class="en">Program</span></dt><dd>PhD · 20XX</dd></div>
               </dl>
               <p class="pt">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
               <p class="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -439,7 +439,7 @@
               </div>
             </fieldset>
             <div class="field">
-              <label for="r-vinculo"><span class="pt">Vínculo com Harvard</span><span class="en">Role at Harvard</span></label>
+              <label for="r-vinculo"><span class="pt">Tipo de programa</span><span class="en">Program type</span></label>
               <select id="r-vinculo" name="vinculo" required>
                 <option value="">—</option>
                 <option value="Undergrad" data-pt="Graduação" data-en="Undergrad">Graduação</option>
@@ -476,7 +476,7 @@
             </div>
             <div class="form-row">
               <div class="field">
-                <label for="r-faz"><span class="pt">O que você faz</span><span class="en">What you do</span></label>
+                <label for="r-faz"><span class="pt">Atuação</span><span class="en">Work</span></label>
                 <input id="r-faz" name="faz" type="text" required data-pt-placeholder="ex.: pesquisadora em saúde pública" data-en-placeholder="e.g. public health researcher" placeholder="ex.: pesquisadora em saúde pública" />
               </div>
               <div class="field">
