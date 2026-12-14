@@ -25,7 +25,7 @@ It is plain HTML, CSS and JavaScript, with no build step. Portuguese is the defa
 
 ```
 assets/img/fotos/      campus photos cropped from the Instagram posts (no post text)
-assets/img/time/       portraits: only Mariana and Felipe for now; everyone else shows a blue rectangle (.no-photo)
+assets/img/time/       team cards with name and role, from the Canva file "HBASS 26 posts feed" (640×800). Only Rodrigo Gameiro has no card yet (.no-photo)
 assets/img/eventos/    event posts shown when an agenda row is opened
 assets/img/parceiros/  partner logos (cropped from invitations; low-res)
 ```
@@ -62,7 +62,7 @@ Edit both. Spots that change each term are marked with `<!-- EDIT -->` (team, me
 
 ## To confirm before publishing
 
-- [ ] Team: names, roles and schools come from the 2026–27 team table. Add photos as they arrive.
+- [ ] Team: names, roles and schools come from the 2026–27 team table. Rodrigo Gameiro has no 2026–27 Canva card. Fernanda Mariano is "Co-head" on the site and "Head de Comunicação" on the Canva card: confirm which is right.
 - [ ] Both forms (`#form-rede` on Comunidade, `#form-participe` on Participe) send to `matheus.burity1@gmail.com` (`data-email`). The addresses shown on the pages are unchanged.
 - [ ] `harvard.hbass@gmail.com` (general email) comes from a Harvard listing. `mentoria.hbass@gmail.com` comes from the manual.
 - [ ] Agenda years were inferred from the posts (e.g. Reunião geral 17.10 → 2026, Friendsgiving 27.11 → 2025).
@@ -74,5 +74,5 @@ Edit both. Spots that change each term are marked with `<!-- EDIT -->` (team, me
 - [ ] Comunidade filters: each profile has `data-school` (college, hks, hbs, gsd, hls, hms, hsph, hgse, gsas) and `data-role` (undergrad, graduate, researcher, professor). Roles were guessed (Harvard College = undergrad, everyone else = graduate student): confirm them. Nobody is tagged researcher or professor yet, so those filters show "Ninguém com esses filtros".
 - [ ] Home: replace the **X** in "X alunos impactados" with the real number.
 - [ ] Replace the Unsplash stock photos with HBASS event photos as they become available.
-- [ ] "Entre para a rede" (Comunidade) has a photo field. Without a backend the photo cannot travel in the email link: the visitor attaches it in their email app. To receive it directly, put a form service address that accepts files in `data-endpoint` on `#form-rede`; the form then posts everything, photo included.
+- [ ] "Entre para a rede" (Comunidade) has a photo field. Without a backend the photo cannot travel in the email link: the visitor attaches it in their email app. To receive it directly, put a form service address that accepts files in `data-endpoint` on `#form-rede`; the form then posts everything, photo included. A Google Form with the same questions, photo upload and site feedback exists in the Drive folder GSD/HBASS ("HBASS · Rede de brasileiros em Harvard"); it is not published or linked from the site yet.
 - [ ] Sign-up form: there is no backend, so it opens the visitor's email app. To use a Microsoft/Google Form, replace the form with a link or button to it.
