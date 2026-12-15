@@ -260,6 +260,19 @@
     const say = (pt, en) => {
       if (status) status.textContent = root.dataset.lang === "pt" ? pt : en;
     };
+    const fotos = rede.querySelector("#r-fotos");
+    if (fotos) {
+      fotos.addEventListener("change", () => {
+        const list = [...fotos.files];
+        const pt = root.dataset.lang === "pt";
+        let msg = "";
+        if (list.length > 5) msg = pt ? "Escolha no máximo 5 fotos." : "Choose up to 5 photos.";
+        else if (list.some((f) => !/^image\/(jpeg|png|webp)$/.test(f.type))) msg = pt ? "Use imagens JPG, PNG ou WebP." : "Use JPG, PNG or WebP images.";
+        else if (list.some((f) => f.size > MAX)) msg = pt ? "Cada foto pode ter até 5 MB." : "Each photo can be up to 5 MB.";
+        fotos.setCustomValidity(msg);
+        if (msg) fotos.reportValidity();
+      });
+    }
     if (foto) {
       foto.addEventListener("change", () => {
         const file = foto.files[0];
@@ -293,6 +306,7 @@
       const d = new FormData(rede);
       const pt = root.dataset.lang === "pt";
       const file = foto && foto.files[0];
+      const extras = fotos ? [...fotos.files] : [];
 
       if (rede.dataset.endpoint) {
         const btn = rede.querySelector("[type=submit]");
@@ -327,14 +341,17 @@
         `LinkedIn: ${d.get("linkedin") || "-"}`,
         `${pt ? "Sobre mim" : "About me"}: ${d.get("bio") || "-"}`,
         `${pt ? "Foto" : "Photo"}: ${file ? file.name + (pt ? " (em anexo)" : " (attached)") : "-"}`,
+        `${pt ? "Fotos para o site" : "Photos for the website"}: ${extras.length ? extras.map((f) => f.name).join(", ") + (pt ? " (em anexo)" : " (attached)") : "-"}`,
+        `${pt ? "Como melhorar o site" : "How to improve the website"}: ${d.get("feedback") || "-"}`,
         "",
-        pt ? "Autorizo a HBASS a publicar essas informações no site." : "I allow HBASS to publish this information on the website.",
+        pt ? "Autorizo a HBASS a publicar essas informações e fotos no site." : "I allow HBASS to publish this information and these photos on the website.",
       ].join("\n");
       window.location.href = `mailto:${rede.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      if (file) {
+      const names = [file, ...extras].filter(Boolean).map((f) => `"${f.name}"`).join(", ");
+      if (names) {
         say(
-          `Seu app de email vai abrir com tudo preenchido. Anexe a foto "${file.name}" e envie.`,
-          `Your email app will open with everything filled in. Attach the photo "${file.name}" and send.`
+          `Seu app de email vai abrir com tudo preenchido. Anexe ${extras.length || !file ? "as fotos" : "a foto"} ${names} e envie.`,
+          `Your email app will open with everything filled in. Attach ${extras.length || !file ? "the photos" : "the photo"} ${names} and send.`
         );
       } else {
         say(

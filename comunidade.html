@@ -494,8 +494,17 @@
               <p class="field-hint" id="r-foto-dica"><span class="pt">JPG ou PNG, até 5 MB. De preferência vertical, com o rosto bem visível.</span><span class="en">JPG or PNG, up to 5 MB. Ideally portrait, with your face clearly visible.</span></p>
               <img class="foto-preview" alt="" hidden />
             </div>
+            <div class="field field-foto">
+              <label for="r-fotos"><span class="pt">Fotos para o site (opcional, até 5)</span><span class="en">Photos for the website (optional, up to 5)</span></label>
+              <input id="r-fotos" name="fotos" type="file" multiple accept="image/jpeg,image/png,image/webp" aria-describedby="r-fotos-dica" />
+              <p class="field-hint" id="r-fotos-dica"><span class="pt">Fotos da HBASS ou de encontros com brasileiros que você gostaria de ver no site. JPG ou PNG, até 5 MB cada.</span><span class="en">Photos of HBASS or of Brazilian get-togethers you'd like to see on the website. JPG or PNG, up to 5 MB each.</span></p>
+            </div>
+            <div class="field">
+              <label for="r-feedback"><span class="pt">Como podemos melhorar o site? (opcional)</span><span class="en">How can we improve the website? (optional)</span></label>
+              <textarea id="r-feedback" name="feedback"></textarea>
+            </div>
             <div class="checks">
-              <label><input type="checkbox" name="autorizo" required /> <span class="pt">Autorizo a HBASS a publicar essas informações no site.</span><span class="en">I allow HBASS to publish this information on the website.</span></label>
+              <label><input type="checkbox" name="autorizo" required /> <span class="pt">Autorizo a HBASS a publicar essas informações e fotos no site.</span><span class="en">I allow HBASS to publish this information and these photos on the website.</span></label>
             </div>
             <div><button class="btn btn-serio" type="submit"><span class="pt">Enviar →</span><span class="en">Send →</span></button></div>
             <p class="form-status" role="status" aria-live="polite"></p>
